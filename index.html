@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
   
-  <!-- Monetag SDK -->
-  <script src="https://libtl.com/sdk.js" data-zone="11750504" data-sdk="show_11750504"></script>
+  <!-- Monetag SDK (Non-blocking: রবি সিম বা স্লো নেটে অ্যাপ আটকাবে না) -->
+  <script async defer src="https://libtl.com/sdk.js" data-zone="11750504" data-sdk="show_11750504"></script>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
   <style>
@@ -58,12 +58,13 @@
     body.light-mode .top-bar { background: rgba(255, 255, 255, 0.96); }
     body.light-mode .user-name, body.light-mode .card-title, body.light-mode .notice-card,
     body.light-mode .search-box, body.light-mode .unlocked-item, body.light-mode .admin-table td,
-    body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode .orb-label { color: #0f172a !important; }
+    body.light-mode h2, body.light-mode h3, body.light-mode h4 { color: #0f172a !important; }
+    body.light-mode .orb-label { color: #0f172a !important; text-shadow: none !important; }
+    body.light-mode .orb-inner { background: #0f172a; }
     body.light-mode .daily-card { background: linear-gradient(135deg, #e0f2fe, #fef3c7); border-color: rgba(2, 132, 199, 0.25); }
     body.light-mode .mini-input { background: #f8fafc; color: #0f172a; border-color: rgba(15,23,42,0.2); }
     body.light-mode .nav-item.active { color: #0284c7; }
-    body.light-mode .orb-inner { background: #ffffff; }
-    body.light-mode .neon-avatar-inner { background: #e2e8f0; }
+    body.light-mode .neon-avatar-inner { background: #1e293b; }
 
     body.amoled-mode {
       --bg-base: #000000;
@@ -103,31 +104,34 @@
       100% { background-position: 200% 0; }
     }
 
-    /* ─── সব জায়গার প্রোফাইলের চারপাশে অবিরাম ঘূর্ণায়মান নিওন রিং ─── */
+    /* ─── সব জায়গার প্রোফাইলের চারপাশে চাকার মতো ঘূর্ণায়মান নিওন আলোর রিং ─── */
     .neon-avatar-ring {
       position: relative;
       border-radius: 50%;
-      padding: 2.5px;
+      padding: 3px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
       z-index: 1;
-      box-shadow: 0 0 14px var(--ring-glow, rgba(56, 189, 248, 0.65));
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 14px var(--ring-glow, rgba(56, 189, 248, 0.7));
     }
     .neon-avatar-ring::before {
       content: "";
       position: absolute;
-      inset: -40%;
+      inset: -45%;
       background: conic-gradient(
         from 0deg,
-        var(--ring-c1, #38bdf8),
-        var(--ring-c2, #a855f7),
-        var(--ring-c3, #fbbf24),
-        var(--ring-c1, #38bdf8)
+        transparent 0deg,
+        transparent 200deg,
+        var(--ring-c1, #38bdf8) 275deg,
+        #ffffff 335deg,
+        var(--ring-c2, #a855f7) 355deg,
+        transparent 360deg
       );
-      animation: neonSpin 2.6s linear infinite;
+      animation: neonSpin 1.5s linear infinite;
       z-index: -1;
     }
     .neon-avatar-inner {
@@ -135,7 +139,7 @@
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      background: #0b1120;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -153,12 +157,12 @@
       line-height: 1;
     }
 
-    /* র‍্যাংক অনুযায়ী নিওন রিং কালার */
-    .ring-diamond { --ring-c1: #38bdf8; --ring-c2: #818cf8; --ring-c3: #22d3ee; --ring-glow: rgba(56, 189, 248, 0.75); }
-    .ring-gold    { --ring-c1: #fbbf24; --ring-c2: #f97316; --ring-c3: #fde047; --ring-glow: rgba(251, 191, 36, 0.7); }
-    .ring-silver  { --ring-c1: #e2e8f0; --ring-c2: #94a3b8; --ring-c3: #38bdf8; --ring-glow: rgba(148, 163, 184, 0.6); }
-    .ring-bronze  { --ring-c1: #fb923c; --ring-c2: #f43f5e; --ring-c3: #fbbf24; --ring-glow: rgba(251, 146, 60, 0.6); }
-    .ring-royal   { --ring-c1: #fbbf24; --ring-c2: #22c55e; --ring-c3: #38bdf8; --ring-glow: rgba(34, 197, 94, 0.75); }
+    /* র‍্যাংক অনুযায়ী নিওন আলোর কালার */
+    .ring-diamond { --ring-c1: #00f2ff; --ring-c2: #38bdf8; --ring-glow: rgba(0, 242, 255, 0.78); }
+    .ring-gold    { --ring-c1: #fde047; --ring-c2: #f59e0b; --ring-glow: rgba(251, 191, 36, 0.78); }
+    .ring-silver  { --ring-c1: #f8fafc; --ring-c2: #38bdf8; --ring-glow: rgba(226, 232, 240, 0.68); }
+    .ring-bronze  { --ring-c1: #fb923c; --ring-c2: #f43f5e; --ring-glow: rgba(251, 146, 60, 0.72); }
+    .ring-royal   { --ring-c1: #4ade80; --ring-c2: #fbbf24; --ring-glow: rgba(74, 222, 128, 0.82); }
 
     /* সবখানে কালারফুল VIP র‍্যাংক ব্যাজ */
     .rank-badge-pill {
@@ -203,7 +207,7 @@
       box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
     }
 
-    /* ─── হোমপেজের বড় ৩টি গোল নিওন বাটন (PLP • FONT • XML) ─── */
+    /* ─── হোমপেজের বড় ৩টি গোল নিওন বাটন (PLP • FONT • XML) — উজ্জ্বল ও স্পষ্ট লেখা ─── */
     .hero-neon-orbs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -233,7 +237,8 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: 0 0 22px var(--orb-glow, rgba(56, 189, 248, 0.45));
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 22px var(--orb-glow, rgba(56, 189, 248, 0.5));
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .orb-circle::before {
@@ -242,44 +247,58 @@
       inset: -45%;
       background: conic-gradient(
         from 0deg,
-        var(--orb-c1, #38bdf8),
-        var(--orb-c2, #a855f7),
-        transparent 55%,
-        var(--orb-c3, #fbbf24),
-        var(--orb-c1, #38bdf8)
+        transparent 0deg,
+        transparent 185deg,
+        var(--orb-c1, #00f2ff) 265deg,
+        #ffffff 330deg,
+        var(--orb-c2, #38bdf8) 355deg,
+        transparent 360deg
       );
-      animation: neonSpin 2.4s linear infinite;
+      animation: neonSpin 1.7s linear infinite;
       z-index: 0;
     }
     .orb-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #172038, #070b16 85%);
+      background: radial-gradient(circle at 50% 35%, #111827, #030712 86%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       position: relative;
       z-index: 1;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .orb-icon { font-size: 28px; line-height: 1.1; }
-    .orb-short { font-size: 11px; font-weight: 900; letter-spacing: 0.6px; color: #ffffff; }
-    .orb-label { font-size: 11px; font-weight: 800; color: var(--text-sub); }
+    .orb-icon { font-size: 27px; line-height: 1.1; filter: drop-shadow(0 0 7px var(--orb-glow)); }
+    .orb-short {
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--orb-txt, #ffffff);
+      text-shadow: 0 0 12px var(--orb-glow), 0 1px 2px #000000;
+    }
+    .orb-label {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #f1f5f9;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
 
-    .orb-plp  { --orb-c1: #38bdf8; --orb-c2: #ec4899; --orb-c3: #818cf8; --orb-glow: rgba(56, 189, 248, 0.45); }
-    .orb-font { --orb-c1: #fbbf24; --orb-c2: #f43f5e; --orb-c3: #a855f7; --orb-glow: rgba(251, 191, 36, 0.45); }
-    .orb-xml  { --orb-c1: #22c55e; --orb-c2: #06b6d4; --orb-c3: #38bdf8; --orb-glow: rgba(34, 197, 94, 0.45); }
+    /* প্রতিটি বৃত্তের রঙের সাথে মানানসই উজ্জ্বল লেখার কালার */
+    .orb-plp  { --orb-c1: #00f2ff; --orb-c2: #38bdf8; --orb-txt: #7dd3fc; --orb-glow: rgba(0, 242, 255, 0.7); }
+    .orb-font { --orb-c1: #fde047; --orb-c2: #f97316; --orb-txt: #fef08a; --orb-glow: rgba(251, 191, 36, 0.7); }
+    .orb-xml  { --orb-c1: #4ade80; --orb-c2: #06b6d4; --orb-txt: #86efac; --orb-glow: rgba(74, 222, 128, 0.7); }
 
     .orb-btn-wrap.active .orb-circle {
-      transform: scale(1.07);
-      box-shadow: 0 0 32px var(--orb-glow);
+      transform: scale(1.08);
+      box-shadow: 0 0 34px var(--orb-glow);
     }
-    .orb-btn-wrap.active .orb-label { color: var(--gold); }
+    .orb-btn-wrap.active .orb-short { color: #ffffff; }
+    .orb-btn-wrap.active .orb-label { color: var(--orb-txt, #fbbf24); text-shadow: 0 0 12px var(--orb-glow); }
     .orb-btn-wrap.active .orb-inner {
-      background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.25), #0b1122 85%);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.14), #070d1d 86%);
     }
 
     /* নিচের প্রয়োজনীয় ছোট বাটন বার */
@@ -312,7 +331,7 @@
       box-shadow: 0 0 12px var(--accent-glow);
     }
 
-    /* স্প্ল্যাশ স্ক্রিন (আরও ফাস্ট ও স্মুথ) */
+    /* স্প্ল্যাশ স্ক্রিন */
     #introSplash {
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
       background: radial-gradient(circle at 50% 35%, #0f172a 0%, #02040a 78%);
@@ -389,7 +408,7 @@
     }
     .cert-frame { background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(56, 189, 248, 0.12)); border: 2px dashed var(--gold); border-radius: 18px; padding: 16px; margin: 12px 0; }
 
-    /* টপ বার */
+    /* ক্লিন টপ বার (ভল্ট অপশন সরানো হয়েছে) */
     .top-bar { 
       display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
       background: rgba(8, 11, 20, 0.95); border-bottom: 1px solid var(--liquid-border-bot); position: sticky; top: 0; z-index: 100;
@@ -401,13 +420,13 @@
       font-size: 8.5px; font-weight: 900; padding: 2px 6px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; line-height: 1.1;
     }
     .user-meta { display: flex; flex-direction: column; gap: 3px; cursor: pointer; min-width: 0; }
-    .user-name { font-size: 13.5px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 135px; }
+    .user-name { font-size: 13.5px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 155px; }
     .vip-pass-active-tag {
       font-size: 8.5px; color: #4ade80; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.45); padding: 1px 6px; border-radius: 99px; font-weight: 900; display: none; width: fit-content;
     }
-    .top-right-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .top-right-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .balance-pill { 
-      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.45); padding: 6px 11px; border-radius: 99px; display: flex; align-items: center; gap: 4px; font-weight: 900; color: var(--gold); font-size: 13px; cursor: pointer;
+      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.45); padding: 6px 12px; border-radius: 99px; display: flex; align-items: center; gap: 5px; font-weight: 900; color: var(--gold); font-size: 13px; cursor: pointer;
     }
     .corner-settings-btn {
       width: 34px; height: 34px; border-radius: 50%; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--accent); font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
@@ -828,15 +847,15 @@
           <button class="daily-btn" onclick="closeGuideModal(); openMediaPreview('https://www.youtube.com/shorts/1X3jihLvjY0', true);" style="margin-top:6px; width:100%; padding:8px;">▶️ ভিডিও টিউটোরিয়াল প্লে করুন</button>
         </div>
         <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
-          <b style="color:#c084fc;">৪. প্রোমো ও ভিআইপি গিফট কোড রিডিম (শুধুমাত্র মিনি অ্যাপে):</b><br>
-          • চ্যানেলের প্রোমো কোড (প্রথম ৫ জনের জন্য) অথবা অ্যাডমিনের দেওয়া আপনার ব্যক্তিগত স্পেশাল গিফট কোড সরাসরি এই মিনি অ্যাপের <b>টাস্ক</b> বা <b>প্রোফাইল</b> পেজে বসিয়ে রিডিম করতে পারবেন!
+          <b style="color:#c084fc;">৪. প্রোমো, গিফট কোড ও সিক্রেট ভল্ট (টাস্ক ও প্রোফাইল পেজে):</b><br>
+          • চ্যানেলের প্রোমো কোড (প্রথম ৫ জনের জন্য), ব্যক্তিগত গিফট কোড এবং সিক্রেট পিন ভল্ট সরাসরি <b>টাস্ক</b> বা <b>প্রোফাইল</b> পেজ থেকে রিডিম করতে পারবেন!
         </div>
       </div>
       <button class="action-btn" onclick="closeGuideModal()" style="margin-top: 18px; padding: 10px;">বুঝেছি 👍</button>
     </div>
   </div>
 
-  <!-- টপ বার: ঘূর্ণায়মান নিওন প্রোফাইল রিং + কালারফুল র‍্যাংক ব্যাজ -->
+  <!-- টপ বার: ক্লিন ও প্রিমিয়াম (ঘূর্ণায়মান নিওন রিং + কালারফুল ব্যাজ + ব্যালেন্স) -->
   <div class="top-bar">
     <div class="user-info">
       <div class="avatar-settings-col">
@@ -855,7 +874,6 @@
       </div>
     </div>
     <div class="top-right-actions">
-      <button class="under-avatar-settings-btn" onclick="openPinVaultModal()" style="padding: 6px 8px; font-size: 10.5px; border-color: rgba(251,191,36,0.5); color: var(--gold);">🔐 ভল্ট</button>
       <div class="balance-pill" onclick="refreshUserDataManual()" title="রিফ্রেশ করতে ট্যাপ করুন">🪙 <span id="uCoins">0</span> 🔄</div>
       <button class="corner-settings-btn" onclick="openSettingsModal()" title="সেটিংস">⚙️</button>
     </div>
@@ -870,10 +888,10 @@
       <span id="liveActivityTickerText" style="overflow: hidden; text-overflow: ellipsis; transition: opacity 0.35s ease;">🔥 স্বাগতম! লাইভ ডাউনলোড আপডেট লোড হচ্ছে...</span>
     </div>
 
-    <!-- হোমপেজ শুরু (লাইভ ডাউনলোড কাউন্টারের নিচেই সরাসরি ৩টি বড় গোল নিওন বাটন: PLP • ফন্ট • XML) -->
+    <!-- হোমপেজ শুরু -->
     <div id="pageHome" class="view-page active">
 
-      <!-- ৩টি বড় গোল নিওন রোটেশন বাটন -->
+      <!-- ৩টি বড় গোল নিওন রোটেশন বাটন (উজ্জ্বল লেখা ও ঘূর্ণায়মান নিওন আলো) -->
       <div class="hero-neon-orbs">
         <button class="orb-btn-wrap active" id="tabBtn-plp" onclick="switchCategory('plp', this)">
           <div class="orb-circle orb-plp">
@@ -924,7 +942,7 @@
         <button class="filter-pill" onclick="openFileRequestPrompt()">📝 রিকোয়েস্ট</button>
       </div>
 
-      <!-- নোটিশ কার্ড (সার্চ/বাটনের নিচে ক্লিনভাবে) -->
+      <!-- নোটিশ কার্ড -->
       <div class="notice-card" id="noticeBox" onclick="openNoticeLink()">
         <span style="display:inline-block; animation: pulseLogo 1.5s infinite;">📢</span>
         <span id="noticeText">স্বাগতম! নতুন প্রিমিয়াম PLP, XML ও ফন্ট যুক্ত করা হয়েছে।</span>
@@ -993,7 +1011,7 @@
         </div>
       </div>
 
-      <!-- ─── আপগ্রেডেড সুপার AI স্টুডিও ও ডিজাইনার টুলকিট ─── -->
+      <!-- আপগ্রেডেড সুপার AI স্টুডিও ও ডিজাইনার টুলকিট -->
       <div id="designerToolsSection" style="display: none;">
 
         <!-- ১. সুপার AI ইমেজ ও ডিজাইন প্রম্পট স্টুডিও -->
@@ -1077,7 +1095,7 @@
           <input type="text" id="banglaBijoyOutput" class="mini-input" placeholder="কনভার্ট হওয়া বিজয় ফন্ট কোড এখানে দেখাবে..." readonly style="margin-bottom: 0;">
         </div>
 
-        <!-- ৫. AI কালার প্যালেট জেনারেটর (1-Click HEX Copy) -->
+        <!-- ৫. AI কালার প্যালেট জেনারেটর -->
         <div class="stat-card" style="text-align: left; padding: 15px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
             <h3 style="font-size: 14px; font-weight: 800; color: var(--accent);">🎨 AI প্রিমিয়াম কালার প্যালেট</h3>
@@ -1170,13 +1188,15 @@
         </div>
       </div>
 
+      <!-- প্রোমো, গিফট কোড ও সিক্রেট ভিআইপি ভল্ট (টপ বার থেকে সরিয়ে এখানে বসানো হয়েছে) -->
       <div class="stat-card animated-vip-card" style="text-align: left;">
-        <h3 style="font-size: 14.5px; font-weight: 800; margin-bottom: 4px; color: var(--gold);">🎁 প্রোমো ও ভিআইপি গিফট কোড রিডিম</h3>
+        <h3 style="font-size: 14.5px; font-weight: 800; margin-bottom: 4px; color: var(--gold);">🎁 প্রোমো, গিফট কোড ও সিক্রেট ভল্ট</h3>
         <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 10px;">চ্যানেলের প্রোমো কোড (প্রথম ৫ জন) অথবা আপনার ব্যক্তিগত গিফট কোড এখানে রিডিম করুন:</p>
-        <div style="display: flex; gap: 8px;">
+        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
           <input type="text" id="promoCodeInput" class="mini-input" placeholder="কোড লিখুন (যেমন: VIP50)" style="margin-bottom: 0; text-transform: uppercase;">
           <button class="daily-btn" onclick="redeemPromoInApp('promoCodeInput')" style="white-space: nowrap; padding: 0 18px;">রিডিম ⚡</button>
         </div>
+        <button class="daily-btn" onclick="openPinVaultModal()" style="width: 100%; background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.22)); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.5);">🔐 সিক্রেট ভিআইপি পিন ভল্ট আনলক করুন</button>
       </div>
 
       <div class="stat-card">
@@ -1375,13 +1395,15 @@
         </div>
       </div>
 
+      <!-- গিফট কোড ও সিক্রেট ভল্ট শর্টকাট -->
       <div class="stat-card" style="text-align: left; padding: 16px;">
-        <h3 style="font-size: 14px; font-weight: 800; margin-bottom: 6px; color: var(--gold);">🎁 গিফট ও প্রোমো কোড বক্স</h3>
+        <h3 style="font-size: 14px; font-weight: 800; margin-bottom: 6px; color: var(--gold);">🎁 গিফট কোড ও সিক্রেট ভল্ট</h3>
         <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 8px;">শুধুমাত্র এই মিনি অ্যাপ থেকেই প্রোমো বা আপনার ব্যক্তিগত গিফট কোড রিডিম করা যাবে:</p>
-        <div style="display: flex; gap: 8px;">
+        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
           <input type="text" id="profPromoInput" class="mini-input" placeholder="গিফট বা প্রোমো কোড..." style="margin-bottom: 0; text-transform: uppercase;">
           <button class="daily-btn" onclick="redeemPromoInApp('profPromoInput')" style="white-space: nowrap; padding: 0 16px;">ক্লেইম 🎁</button>
         </div>
+        <button class="daily-btn" onclick="openPinVaultModal()" style="width: 100%; background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(192, 132, 252, 0.45);">🔐 সিক্রেট ভিআইপি পিন ভল্ট খুলুন</button>
       </div>
 
       <div class="stat-card" style="text-align: left; padding: 16px;">
@@ -1589,12 +1611,15 @@
 
     let isSplashFinished = false;
 
-    // ─── আল্ট্রা-ফাস্ট ফটো কম্প্রেশন ইঞ্জিন (কম রেজুলেশন WebP + ফলব্যাক সুরক্ষা) ───
+    // ─── আল্ট্রা-ফাস্ট ফটো কম্প্রেশন ইঞ্জিন (রবি সিম/স্লো নেট অটো-ফলব্যাক সহ) ───
+    let proxyFailCount = 0;
+    let bypassImgProxy = false;
+
     function getCompressedImgUrl(rawUrl, width = 320, quality = 62) {
       if (!rawUrl || typeof rawUrl !== 'string') return '';
       const url = rawUrl.trim();
       if (!url.startsWith('http')) return url;
-      if (url.includes('wsrv.nl') || url.includes('img.youtube.com') || url.includes('via.placeholder.com')) {
+      if (bypassImgProxy || url.includes('wsrv.nl') || url.includes('img.youtube.com') || url.includes('via.placeholder.com')) {
         return url;
       }
       return `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${width}&q=${quality}&output=webp&il`;
@@ -1607,6 +1632,10 @@
 
     function onThumbImgError(imgEl, originalUrl) {
       if (imgEl.dataset.fallbackTried !== '1' && originalUrl && imgEl.src !== originalUrl) {
+        if (imgEl.src.includes('wsrv.nl')) {
+          proxyFailCount++;
+          if (proxyFailCount >= 3) bypassImgProxy = true;
+        }
         imgEl.dataset.fallbackTried = '1';
         imgEl.src = originalUrl;
         return;
@@ -1642,7 +1671,7 @@
         <div class="neon-avatar-ring ${rankInfo.ringClass}" style="width:${sizePx}px; height:${sizePx}px;">
           <div class="neon-avatar-inner">
             ${compressedPhoto
-              ? `<img src="${compressedPhoto}" alt="u" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="neon-avatar-initial" style="display:none; font-size:${fontSize}px;">${initial}</span>`
+              ? `<img src="${compressedPhoto}" alt="u" loading="lazy" decoding="async" onerror="if(this.dataset.fb!=='1' && '${rawPhoto}' && this.src!=='${rawPhoto}'){this.dataset.fb='1'; this.src='${rawPhoto}'; return;} this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="neon-avatar-initial" style="display:none; font-size:${fontSize}px;">${initial}</span>`
               : `<span class="neon-avatar-initial" style="font-size:${fontSize}px;">${initial}</span>`
             }
           </div>
@@ -1716,7 +1745,7 @@
       }
     }
 
-    // ফাস্ট ইন্ট্রো স্প্ল্যাশ স্ক্রিন (মাত্র ১.১ সেকেন্ডে স্মুথ ওপেন হবে)
+    // ফাস্ট ইন্ট্রো স্প্ল্যাশ স্ক্রিন (রবি সিম বা স্লো নেটে কখনো আটকাবে না)
     (function runIntroSplash() {
       const bar = document.getElementById('splashBarFill');
       const splash = document.getElementById('introSplash');
@@ -2134,8 +2163,13 @@
       `).join('');
     }
 
-    // প্রোফাইল পিকচার (কম্প্রেসড অ্যাভাটার)
+    // প্রোফাইল পিকচার (কম্প্রেসড + রবি সিম ফলব্যাক)
     function handleAvatarError(imgEl, textElId) {
+      if (imgEl.dataset.origSrc && imgEl.dataset.fb !== '1' && imgEl.src !== imgEl.dataset.origSrc) {
+        imgEl.dataset.fb = '1';
+        imgEl.src = imgEl.dataset.origSrc;
+        return;
+      }
       imgEl.style.display = 'none';
       const txtEl = document.getElementById(textElId);
       if (txtEl) txtEl.style.display = 'block';
@@ -2163,6 +2197,8 @@
 
       if (finalPhoto) {
         if (uImg) {
+          uImg.dataset.origSrc = rawPhoto;
+          uImg.dataset.fb = '0';
           uImg.src = finalPhoto;
           uImg.onload = function() {
             if (uImg.naturalWidth > 1) {
@@ -2172,6 +2208,8 @@
           };
         }
         if (pImg) {
+          pImg.dataset.origSrc = rawPhoto;
+          pImg.dataset.fb = '0';
           pImg.src = finalPhoto;
           pImg.onload = function() {
             if (pImg.naturalWidth > 1) {
@@ -2183,18 +2221,30 @@
       }
     }
 
-    async function safeFetch(url, options = {}, retries = 2) {
+    // ─── রবি সিম ও স্লো নেট অপ্টিমাইজড স্মার্ট ফেচ ইঞ্জিন ───
+    async function safeFetch(url, options = {}, retries = 3) {
       for (let i = 0; i <= retries; i++) {
         try {
           const controller = new AbortController();
-          const tId = setTimeout(() => controller.abort(), 11000);
-          const response = await fetch(url, { ...options, signal: controller.signal });
+          const timeoutMs = i === 0 ? 7000 : 12000;
+          const tId = setTimeout(() => controller.abort(), timeoutMs);
+          const response = await fetch(url, {
+            ...options,
+            cache: options.method && options.method !== 'GET' ? 'no-store' : 'default',
+            signal: controller.signal
+          });
           clearTimeout(tId);
-          document.getElementById('netStatusBanner').style.display = 'none';
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const banner = document.getElementById('netStatusBanner');
+          if (banner) banner.style.display = 'none';
           return await response.json();
         } catch (err) {
-          if (i === retries) return null;
-          await new Promise(r => setTimeout(r, 600));
+          if (i === retries) {
+            const banner = document.getElementById('netStatusBanner');
+            if (banner) banner.style.display = 'block';
+            return null;
+          }
+          await new Promise(r => setTimeout(r, 450 * (i + 1)));
         }
       }
       return null;
@@ -2297,7 +2347,7 @@
     let allResources = {};
     let currentCategory = 'plp';
     let currentSortOrder = 'new';
-    let visibleItemsLimit = 12; // ফাস্ট লোডের জন্য একসাথে ১২টি করে কার্ড দেখাবে
+    let visibleItemsLimit = 12;
     let currentWheelRotation = 0;
     let isWheelSpinningNow = false;
     let scratchCardScratched = false;
@@ -2547,7 +2597,7 @@
       document.getElementById('claimSuccessModal').classList.add('active');
     }
 
-    // ডিজাইন ব্যাটল (কম্প্রেসড ছবি + নিওন প্রোফাইল)
+    // ডিজাইন ব্যাটল (কম্প্রেসড ছবি + ঘূর্ণায়মান নিওন প্রোফাইল)
     async function loadDesignBattleEntries() {
       const box = document.getElementById('designBattleListContainer');
       if (!box) return;
@@ -2564,7 +2614,7 @@
           const compImg = (item.image && String(item.image).startsWith('http')) ? getCompressedImgUrl(item.image, 140, 60) : '';
           const rInfo = getVipRankInfo(item.votes * 20, 0, 0);
           const imgHtml = compImg
-            ? `<img src="${compImg}" alt="design" loading="lazy" onclick="openMediaPreview('${item.image}', false)" style="width:46px; height:46px; border-radius:10px; object-fit:cover; cursor:pointer; border:1.5px solid var(--accent); flex-shrink:0;">`
+            ? `<img src="${compImg}" alt="design" loading="lazy" onclick="openMediaPreview('${item.image}', false)" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1'; this.src='${item.image}';}" style="width:46px; height:46px; border-radius:10px; object-fit:cover; cursor:pointer; border:1.5px solid var(--accent); flex-shrink:0;">`
             : buildNeonAvatarHtml('', '', item.user_name || 'D', rInfo, 42);
           return `
             <div class="battle-entry-card">
@@ -2881,7 +2931,7 @@
       showToast(`💰 ব্যাংক থেকে মোট +${payout} কয়েন ওয়ালেটে যোগ হয়েছে!`, "🎉");
     }
 
-    // মনিট্যাগ অ্যাড ইঞ্জিন
+    // মনিট্যাগ অ্যাড ইঞ্জিন (রবি সিমে অ্যাড SDK দেরি করলে কখনো হ্যাং করবে না)
     async function incrementGlobalAndUserAdCount() {
       try {
         const adEl = document.getElementById('statAdsWatched');
@@ -2896,17 +2946,24 @@
 
     function triggerMonetagAd() {
       return new Promise((resolve) => {
+        let settled = false;
+        const done = (ok) => {
+          if (settled) return;
+          settled = true;
+          incrementGlobalAndUserAdCount();
+          resolve(ok);
+        };
         if (typeof show_11750504 === 'function') {
+          const fallbackTimer = setTimeout(() => done(false), 18000);
           show_11750504().then(() => {
-            incrementGlobalAndUserAdCount();
-            resolve(true);
+            clearTimeout(fallbackTimer);
+            done(true);
           }).catch(() => {
-            incrementGlobalAndUserAdCount();
-            resolve(false);
+            clearTimeout(fallbackTimer);
+            done(false);
           });
         } else {
-          incrementGlobalAndUserAdCount();
-          resolve(false);
+          done(false);
         }
       });
     }
@@ -3159,7 +3216,7 @@
       loadNextQuizQuestion();
       generateFancyText("Adom Ali");
 
-      // ক্যাশ থাকলে সাথে সাথেই কার্ড দেখিয়ে দেবে (০ সেকেন্ডে লোড!)
+      // ক্যাশ থাকলে সাথে সাথেই কার্ড দেখিয়ে দেবে (রবি সিমেও ০ সেকেন্ডে ওপেন!)
       try {
         const cached = localStorage.getItem('cached_resources');
         if (cached) {
@@ -3182,6 +3239,12 @@
       if (user.id && Number(user.id) === ADMIN_TELEGRAM_ID) {
         document.getElementById('adminNavBtn').style.display = 'flex';
       }
+
+      drawWheel(currentWheelRotation);
+      fetchResources();
+      checkMaintenanceAndEventPopup();
+      loadGlobalStatsAndTrackVisit();
+      loadNotice();
 
       if (user.id) {
         try {
@@ -3207,21 +3270,16 @@
             userData.name = user.first_name;
             userData.username = user.username || "";
             userData.photo = user.photo_url || "";
-            await safeFetch(`${DB_BASE}/users/${user.id}.json`, { method: 'PUT', body: JSON.stringify(userData) });
+            safeFetch(`${DB_BASE}/users/${user.id}.json`, { method: 'PUT', body: JSON.stringify(userData) });
           }
         } catch (e) {}
       }
 
-      drawWheel(currentWheelRotation);
-      checkMaintenanceAndEventPopup();
-      loadGlobalStatsAndTrackVisit();
-      loadNotice();
       updateUI();
       checkDailyStatus();
       checkSpinStatus();
       checkChannelTaskStatus();
       initScratchCard();
-      fetchResources();
     }
 
     async function loadNotice() {
@@ -3304,7 +3362,7 @@
         profPassBadge.className = passActive ? 'badge-count' : 'badge-rev';
       }
 
-      // টপ বার ও প্রোফাইল পেজে নিওন রিং + কালারফুল র‍্যাংক ব্যাজ আপডেট
+      // টপ বার ও প্রোফাইল পেজে ঘূর্ণায়মান নিওন রিং + কালারফুল র‍্যাংক ব্যাজ আপডেট
       const rInfo = getVipRankInfo(coins, userData.claimed_count, userData.vip_pass_until);
       const uBadgeEl = document.getElementById('uBadge');
       const pRankEl = document.getElementById('profRank');
