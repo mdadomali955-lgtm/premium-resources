@@ -7,7 +7,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
   
   <!-- Monetag SDK (Non-blocking: রবি সিম বা স্লো নেটে অ্যাপ আটকাবে না) -->
   <script async defer src="https://libtl.com/sdk.js" data-zone="11750504" data-sdk="show_11750504"></script>
@@ -15,12 +15,14 @@
 
   <style>
     :root {
-      --bg-base: #02040a;
-      --liquid-glass: rgba(13, 17, 30, 0.88);
-      --liquid-glass-card: rgba(18, 24, 42, 0.92);
-      --liquid-border-top: rgba(255, 255, 255, 0.28);
-      --liquid-border-bot: rgba(255, 255, 255, 0.06);
-      --liquid-border-side: rgba(255, 255, 255, 0.12);
+      --bg-base: #070b19;
+      --liquid-glass: rgba(13, 19, 38, 0.92);
+      --liquid-glass-card: rgba(15, 22, 44, 0.96);
+      --dashed-border: rgba(56, 189, 248, 0.36);
+      --dashed-border-gold: rgba(251, 191, 36, 0.48);
+      --liquid-border-top: rgba(255, 255, 255, 0.22);
+      --liquid-border-bot: rgba(56, 189, 248, 0.2);
+      --liquid-border-side: rgba(56, 189, 248, 0.28);
       --accent: #38bdf8;
       --accent-glow: rgba(56, 189, 248, 0.45);
       --gold: #fbbf24;
@@ -30,46 +32,51 @@
       --text-main: #ffffff;
       --text-sub: #cbd5e1;
       --text-dim: #94a3b8;
-      --dock-glass: rgba(8, 11, 20, 0.96);
+      --dock-glass: rgba(9, 13, 28, 0.97);
     }
 
-    body.accent-purple { --accent: #c084fc; --accent-glow: rgba(192, 132, 252, 0.45); }
-    body.accent-emerald { --accent: #34d399; --accent-glow: rgba(52, 211, 153, 0.45); }
-    body.accent-crimson { --accent: #fb7185; --accent-glow: rgba(251, 113, 133, 0.45); }
+    body.accent-purple { --accent: #c084fc; --accent-glow: rgba(192, 132, 252, 0.45); --dashed-border: rgba(192, 132, 252, 0.42); }
+    body.accent-emerald { --accent: #34d399; --accent-glow: rgba(52, 211, 153, 0.45); --dashed-border: rgba(52, 211, 153, 0.42); }
+    body.accent-crimson { --accent: #fb7185; --accent-glow: rgba(251, 113, 133, 0.45); --dashed-border: rgba(251, 113, 133, 0.42); }
 
     body.large-font-mode { zoom: 1.06; }
     body.single-col-grid #resourceGrid { grid-template-columns: 1fr !important; }
     body.single-col-grid #resourceGrid .card-thumb-wrap { height: 185px; }
 
     body.light-mode {
-      --bg-base: #f1f5f9;
-      --liquid-glass: rgba(255, 255, 255, 0.94);
+      --bg-base: #eef2f9;
+      --liquid-glass: rgba(255, 255, 255, 0.95);
       --liquid-glass-card: #ffffff;
-      --liquid-border-top: rgba(15, 23, 42, 0.15);
-      --liquid-border-bot: rgba(15, 23, 42, 0.08);
-      --liquid-border-side: rgba(15, 23, 42, 0.12);
+      --dashed-border: rgba(2, 132, 199, 0.35);
+      --dashed-border-gold: rgba(217, 119, 6, 0.45);
+      --liquid-border-top: rgba(15, 23, 42, 0.14);
+      --liquid-border-bot: rgba(2, 132, 199, 0.2);
+      --liquid-border-side: rgba(2, 132, 199, 0.25);
       --accent: #0284c7;
       --gold: #d97706;
       --text-main: #0f172a;
       --text-sub: #334155;
       --text-dim: #64748b;
-      --dock-glass: rgba(255, 255, 255, 0.96);
+      --dock-glass: rgba(255, 255, 255, 0.98);
     }
-    body.light-mode .top-bar { background: rgba(255, 255, 255, 0.96); }
+    body.light-mode .top-bar { background: rgba(255, 255, 255, 0.97); }
     body.light-mode .user-name, body.light-mode .card-title, body.light-mode .notice-card,
     body.light-mode .search-box, body.light-mode .unlocked-item, body.light-mode .admin-table td,
-    body.light-mode h2, body.light-mode h3, body.light-mode h4 { color: #0f172a !important; }
+    body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode .quick-box-lbl,
+    body.light-mode .drawer-item { color: #0f172a !important; }
     body.light-mode .orb-label { color: #0f172a !important; text-shadow: none !important; }
     body.light-mode .orb-inner { background: #0f172a; }
-    body.light-mode .daily-card { background: linear-gradient(135deg, #e0f2fe, #fef3c7); border-color: rgba(2, 132, 199, 0.25); }
-    body.light-mode .mini-input { background: #f8fafc; color: #0f172a; border-color: rgba(15,23,42,0.2); }
+    body.light-mode .daily-card { background: linear-gradient(135deg, #e0f2fe, #fef3c7); border-color: rgba(2, 132, 199, 0.35); }
+    body.light-mode .mini-input { background: #f8fafc; color: #0f172a; border-color: rgba(15,23,42,0.22); }
     body.light-mode .nav-item.active { color: #0284c7; }
     body.light-mode .neon-avatar-inner { background: #1e293b; }
+    body.light-mode .drawer-panel { background: #ffffff; color: #0f172a; }
+    body.light-mode .live-clock-widget { background: #ffffff; color: #0f172a; }
 
     body.amoled-mode {
       --bg-base: #000000;
-      --liquid-glass: rgba(5, 5, 8, 0.96);
-      --liquid-glass-card: rgba(8, 10, 16, 0.98);
+      --liquid-glass: rgba(5, 5, 10, 0.96);
+      --liquid-glass-card: rgba(8, 10, 18, 0.98);
       --dock-glass: #000000;
     }
 
@@ -83,14 +90,14 @@
     html { scroll-behavior: smooth; }
     body { 
       background: var(--bg-base); min-height: 100vh; color: var(--text-main); 
-      padding-bottom: 110px; overflow-x: hidden; position: relative;
+      padding-bottom: 105px; overflow-x: hidden; position: relative;
       -webkit-font-smoothing: antialiased; text-rendering: optimizeSpeed; overscroll-behavior-y: none;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
     @keyframes borderGlow {
-      0%, 100% { border-color: rgba(56, 189, 248, 0.4); box-shadow: 0 0 14px rgba(56, 189, 248, 0.18); }
-      50% { border-color: rgba(251, 191, 36, 0.65); box-shadow: 0 0 22px rgba(251, 191, 36, 0.35); }
+      0%, 100% { border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 0 12px rgba(56, 189, 248, 0.14); }
+      50% { border-color: rgba(251, 191, 36, 0.65); box-shadow: 0 0 18px rgba(251, 191, 36, 0.26); }
     }
     .animated-vip-card { animation: borderGlow 3.5s infinite ease-in-out; }
 
@@ -98,13 +105,202 @@
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
-
     @keyframes imgShimmer {
       0% { background-position: -200% 0; }
       100% { background-position: 200% 0; }
     }
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    /* ─── সব জায়গার প্রোফাইলের চারপাশে চাকার মতো ঘূর্ণায়মান নিওন আলোর রিং ─── */
+    /* ─── Bot Market BD স্টাইল: গ্রেডিয়েন্ট পিল হেডার ─── */
+    .pill-section-header {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 7px 16px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+      letter-spacing: 0.3px;
+    }
+    .pill-header-gold { background: linear-gradient(90deg, #f59e0b, #ea580c); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35); }
+    .pill-header-green { background: linear-gradient(90deg, #10b981, #059669); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); }
+
+    /* ─── কুইক অ্যাকশন ৪-কলাম ড্যাশড আইকন গ্রিড ─── */
+    .quick-action-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .quick-box-btn {
+      background: var(--liquid-glass-card);
+      border: 1.5px dashed var(--dashed-border);
+      border-radius: 16px;
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .quick-box-btn:active { transform: scale(0.93); }
+    .quick-box-btn.active {
+      border-style: solid;
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .quick-box-ico { font-size: 21px; line-height: 1; }
+    .quick-box-lbl { font-size: 10px; font-weight: 800; color: var(--text-sub); white-space: nowrap; }
+
+    /* ─── স্লাইড-ইন সাইড মেনু (Drawer Menu) ─── */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 12, 0.78);
+      z-index: 200000;
+      backdrop-filter: blur(3px);
+    }
+    .drawer-backdrop.active { display: block; }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      left: -290px;
+      width: 270px;
+      height: 100vh;
+      background: #0a1024;
+      border-right: 1.5px dashed var(--dashed-border);
+      z-index: 200001;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 8px 0 30px rgba(0, 0, 0, 0.7);
+    }
+    .drawer-panel.active { left: 0; }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 4px;
+      border-bottom: 1px dashed var(--dashed-border);
+    }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(56, 189, 248, 0.22);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .drawer-item:active { transform: scale(0.97); border-color: var(--accent); }
+
+    /* ─── স্টেপ-বাই-স্টেপ অ্যাড মিশন (1 - 2 - 3 - 4) ─── */
+    .mission-steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .mission-step-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px dashed rgba(56, 189, 248, 0.28);
+      border-radius: 13px;
+      padding: 8px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .mission-step-card.ready {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      cursor: pointer;
+    }
+    .mission-step-card.done {
+      border-style: solid;
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.15);
+    }
+    .mission-num-circle {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--accent);
+      color: #fff; font-size: 11px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── লাইভ ডিজিটাল ঘড়ি ও তারিখ উইজেট ─── */
+    .live-clock-widget {
+      margin-top: 16px;
+      background: var(--liquid-glass-card);
+      border: 1.5px dashed var(--dashed-border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      text-align: center;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.1);
+    }
+    .clock-date-txt { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.4px; }
+    .clock-time-txt { font-size: 20px; font-weight: 900; color: var(--gold); font-family: monospace; margin-top: 3px; letter-spacing: 1px; }
+
+    /* ─── রিসোর্স পেজিনেশন বার ─── */
+    .pagination-bar {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--liquid-glass-card);
+      border: 1.5px dashed var(--dashed-border);
+      border-radius: 14px;
+    }
+    .page-nav-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .page-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .page-info-txt { font-size: 12px; font-weight: 900; color: var(--gold); }
+
+    /* ─── র‍্যাংকিংয়ে নিজের পজিশন হাইলাইট কার্ড ─── */
+    .my-rank-highlight-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(251, 191, 36, 0.16));
+      border: 1.5px dashed var(--gold);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.18);
+    }
+
+    /* ─── ঘূর্ণায়মান নিওন আলোর রিং ─── */
     .neon-avatar-ring {
       position: relative;
       border-radius: 50%;
@@ -131,225 +327,100 @@
         var(--ring-c2, #a855f7) 355deg,
         transparent 360deg
       );
-      animation: neonSpin 1.5s linear infinite;
+      animation: neonSpin 1.6s linear infinite;
       z-index: -1;
     }
+    .neon-avatar-ring.static-ring::before { animation: none; background: linear-gradient(135deg, var(--ring-c1, #38bdf8), var(--ring-c2, #a855f7)); }
     .neon-avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #0b1120;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+      width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+      background: #0b1120; display: flex; align-items: center; justify-content: center; position: relative;
     }
-    .neon-avatar-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .neon-avatar-initial {
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1;
-    }
+    .neon-avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .neon-avatar-initial { font-weight: 900; color: #ffffff; line-height: 1; }
 
-    /* র‍্যাংক অনুযায়ী নিওন আলোর কালার */
     .ring-diamond { --ring-c1: #00f2ff; --ring-c2: #38bdf8; --ring-glow: rgba(0, 242, 255, 0.78); }
     .ring-gold    { --ring-c1: #fde047; --ring-c2: #f59e0b; --ring-glow: rgba(251, 191, 36, 0.78); }
     .ring-silver  { --ring-c1: #f8fafc; --ring-c2: #38bdf8; --ring-glow: rgba(226, 232, 240, 0.68); }
     .ring-bronze  { --ring-c1: #fb923c; --ring-c2: #f43f5e; --ring-glow: rgba(251, 146, 60, 0.72); }
     .ring-royal   { --ring-c1: #4ade80; --ring-c2: #fbbf24; --ring-glow: rgba(74, 222, 128, 0.82); }
 
-    /* সবখানে কালারফুল VIP র‍্যাংক ব্যাজ */
     .rank-badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 9.5px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      white-space: nowrap;
-      width: fit-content;
+      display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px;
+      border-radius: 99px; font-size: 9px; font-weight: 900; letter-spacing: 0.3px;
+      text-transform: uppercase; white-space: nowrap; width: fit-content;
     }
-    .rank-diamond {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.28));
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.65);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
-    }
-    .rank-gold {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.25));
-      color: #fde047;
-      border: 1px solid rgba(251, 191, 36, 0.65);
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.28);
-    }
-    .rank-silver {
-      background: linear-gradient(135deg, rgba(226, 232, 240, 0.2), rgba(148, 163, 184, 0.2));
-      color: #e2e8f0;
-      border: 1px solid rgba(203, 213, 225, 0.55);
-    }
-    .rank-bronze {
-      background: linear-gradient(135deg, rgba(251, 146, 60, 0.22), rgba(234, 88, 12, 0.22));
-      color: #fdba74;
-      border: 1px solid rgba(251, 146, 60, 0.55);
-    }
-    .rank-royal {
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(251, 191, 36, 0.28));
-      color: #86efac;
-      border: 1px solid rgba(74, 222, 128, 0.7);
-      box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
-    }
+    .rank-diamond { background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.28)); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.65); }
+    .rank-gold { background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.25)); color: #fde047; border: 1px solid rgba(251, 191, 36, 0.65); }
+    .rank-silver { background: linear-gradient(135deg, rgba(226, 232, 240, 0.2), rgba(148, 163, 184, 0.2)); color: #e2e8f0; border: 1px solid rgba(203, 213, 225, 0.55); }
+    .rank-bronze { background: linear-gradient(135deg, rgba(251, 146, 60, 0.22), rgba(234, 88, 12, 0.22)); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.55); }
+    .rank-royal { background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(251, 191, 36, 0.28)); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.7); box-shadow: 0 0 10px rgba(34, 197, 94, 0.35); }
 
-    /* ─── হোমপেজের বড় ৩টি গোল নিওন বাটন (PLP • FONT • XML) — উজ্জ্বল ও স্পষ্ট লেখা ─── */
+    /* ─── হোমপেজের বড় ৩টি গোল নিওন বাটন (PLP • FONT • XML) ─── */
     .hero-neon-orbs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 14px 0 14px 0;
-      padding: 6px 2px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 14px 0; padding: 4px 2px;
     }
     .orb-btn-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.2s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      background: transparent; border: none; cursor: pointer; padding: 0; transition: transform 0.2s ease;
     }
     .orb-btn-wrap:active { transform: scale(0.93); }
     .orb-circle {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      padding: 3.5px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.06);
-      box-shadow: 0 0 22px var(--orb-glow, rgba(56, 189, 248, 0.5));
+      width: 84px; height: 84px; border-radius: 50%; padding: 3.5px; position: relative;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background: rgba(255, 255, 255, 0.06); box-shadow: 0 0 18px var(--orb-glow, rgba(56, 189, 248, 0.45));
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .orb-circle::before {
-      content: "";
-      position: absolute;
-      inset: -45%;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        transparent 185deg,
-        var(--orb-c1, #00f2ff) 265deg,
-        #ffffff 330deg,
-        var(--orb-c2, #38bdf8) 355deg,
-        transparent 360deg
-      );
-      animation: neonSpin 1.7s linear infinite;
-      z-index: 0;
+      content: ""; position: absolute; inset: -45%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 185deg, var(--orb-c1, #00f2ff) 265deg, #ffffff 330deg, var(--orb-c2, #38bdf8) 355deg, transparent 360deg);
+      animation: neonSpin 1.8s linear infinite; z-index: 0;
     }
     .orb-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
+      width: 100%; height: 100%; border-radius: 50%;
       background: radial-gradient(circle at 50% 35%, #111827, #030712 86%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      position: relative;
-      z-index: 1;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      position: relative; z-index: 1; border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .orb-icon { font-size: 27px; line-height: 1.1; filter: drop-shadow(0 0 7px var(--orb-glow)); }
-    .orb-short {
-      font-size: 13.5px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: var(--orb-txt, #ffffff);
-      text-shadow: 0 0 12px var(--orb-glow), 0 1px 2px #000000;
-    }
-    .orb-label {
-      font-size: 11.5px;
-      font-weight: 900;
-      color: #f1f5f9;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-    }
-
-    /* প্রতিটি বৃত্তের রঙের সাথে মানানসই উজ্জ্বল লেখার কালার */
-    .orb-plp  { --orb-c1: #00f2ff; --orb-c2: #38bdf8; --orb-txt: #7dd3fc; --orb-glow: rgba(0, 242, 255, 0.7); }
-    .orb-font { --orb-c1: #fde047; --orb-c2: #f97316; --orb-txt: #fef08a; --orb-glow: rgba(251, 191, 36, 0.7); }
-    .orb-xml  { --orb-c1: #4ade80; --orb-c2: #06b6d4; --orb-txt: #86efac; --orb-glow: rgba(74, 222, 128, 0.7); }
-
-    .orb-btn-wrap.active .orb-circle {
-      transform: scale(1.08);
-      box-shadow: 0 0 34px var(--orb-glow);
-    }
+    .orb-icon { font-size: 24px; line-height: 1.1; }
+    .orb-short { font-size: 12.5px; font-weight: 900; letter-spacing: 0.8px; color: var(--orb-txt, #ffffff); }
+    .orb-label { font-size: 11px; font-weight: 800; color: #f1f5f9; }
+    .orb-plp  { --orb-c1: #00f2ff; --orb-c2: #38bdf8; --orb-txt: #7dd3fc; --orb-glow: rgba(0, 242, 255, 0.65); }
+    .orb-font { --orb-c1: #fde047; --orb-c2: #f97316; --orb-txt: #fef08a; --orb-glow: rgba(251, 191, 36, 0.65); }
+    .orb-xml  { --orb-c1: #4ade80; --orb-c2: #06b6d4; --orb-txt: #86efac; --orb-glow: rgba(74, 222, 128, 0.65); }
+    .orb-btn-wrap.active .orb-circle { transform: scale(1.07); box-shadow: 0 0 28px var(--orb-glow); }
     .orb-btn-wrap.active .orb-short { color: #ffffff; }
-    .orb-btn-wrap.active .orb-label { color: var(--orb-txt, #fbbf24); text-shadow: 0 0 12px var(--orb-glow); }
-    .orb-btn-wrap.active .orb-inner {
-      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.14), #070d1d 86%);
-    }
+    .orb-btn-wrap.active .orb-label { color: var(--orb-txt, #fbbf24); }
 
-    /* নিচের প্রয়োজনীয় ছোট বাটন বার */
-    .sub-action-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 12px;
-    }
+    .sub-action-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
     .sub-tab-btn {
-      padding: 9px 6px;
-      border-radius: 13px;
-      border: 1px solid var(--liquid-border-side);
-      background: var(--liquid-glass);
-      color: var(--text-sub);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
-      transition: 0.2s ease;
+      padding: 9px 6px; border-radius: 13px; border: 1.5px dashed var(--dashed-border);
+      background: var(--liquid-glass-card); color: var(--text-sub); font-size: 11px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; transition: 0.2s ease;
     }
     .sub-tab-btn.active {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 0 12px var(--accent-glow);
+      border-style: solid; background: rgba(56, 189, 248, 0.2); border-color: var(--accent);
+      color: #ffffff; box-shadow: 0 0 12px var(--accent-glow);
     }
 
     /* স্প্ল্যাশ স্ক্রিন */
     #introSplash {
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: radial-gradient(circle at 50% 35%, #0f172a 0%, #02040a 78%);
+      background: radial-gradient(circle at 50% 35%, #111b3a 0%, #050814 78%);
       z-index: 2147483647; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 12px;
-      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+      transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
     }
     #introSplash.hide { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
     .splash-logo-ring {
-      width: 90px; height: 90px; border-radius: 28px;
+      width: 88px; height: 88px; border-radius: 26px;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(251, 191, 36, 0.22));
-      border: 2px solid rgba(251, 191, 36, 0.6); display: flex; align-items: center; justify-content: center;
-      font-size: 44px; box-shadow: 0 0 36px rgba(56, 189, 248, 0.4);
+      border: 2px dashed rgba(251, 191, 36, 0.7); display: flex; align-items: center; justify-content: center;
+      font-size: 42px; box-shadow: 0 0 34px rgba(56, 189, 248, 0.35);
       animation: pulseLogo 1.4s infinite ease-in-out;
     }
     @keyframes pulseLogo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
     .splash-title {
-      font-size: 22px; font-weight: 900; background: linear-gradient(90deg, #ffffff, #38bdf8, #fbbf24);
+      font-size: 21px; font-weight: 900; background: linear-gradient(90deg, #ffffff, #38bdf8, #fbbf24);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center;
     }
     .splash-sub { font-size: 11px; color: var(--text-sub); font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
@@ -359,81 +430,78 @@
 
     #maintenanceOverlay {
       display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(2, 4, 10, 0.98); z-index: 2147483645; flex-direction: column; align-items: center; justify-content: center; padding: 28px; text-align: center; gap: 14px;
+      background: rgba(5, 8, 20, 0.98); z-index: 2147483645; flex-direction: column; align-items: center; justify-content: center; padding: 28px; text-align: center; gap: 14px;
     }
     #maintenanceOverlay.active { display: flex; }
 
     .apple-fluid-canvas {
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0;
-      background: radial-gradient(circle at 15% 20%, rgba(217, 70, 239, 0.12) 0%, transparent 48%), radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.12) 0%, transparent 48%);
+      background: radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.11) 0%, transparent 45%), radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.11) 0%, transparent 45%);
     }
 
     #confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4000; }
 
     #toast { 
       position: fixed; top: -120px; left: 50%; transform: translateX(-50%); 
-      background: rgba(15, 23, 42, 0.98); border: 1px solid var(--liquid-border-side);
-      color: #ffffff; padding: 11px 22px; border-radius: 99px; font-size: 12.5px; font-weight: 800; z-index: 2147483647; 
+      background: rgba(13, 19, 38, 0.98); border: 1.5px dashed var(--accent);
+      color: #ffffff; padding: 10px 20px; border-radius: 99px; font-size: 12px; font-weight: 800; z-index: 2147483647; 
       box-shadow: 0 10px 30px rgba(0,0,0,0.8); transition: top 0.3s ease; display: flex; align-items: center; gap: 8px; max-width: 90vw; text-align: center; pointer-events: none;
     }
     #toast.show { top: 18px; }
 
     #netStatusBanner {
-      display: none; background: rgba(244, 63, 94, 0.92); color: #fff; text-align: center; padding: 6px 12px; font-size: 11px; font-weight: 800; position: sticky; top: 0; z-index: 9999;
+      display: none; background: rgba(244, 63, 94, 0.94); color: #fff; text-align: center; padding: 6px 12px; font-size: 11px; font-weight: 800; position: sticky; top: 0; z-index: 9999;
     }
 
     .loading-overlay {
       display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(2, 4, 10, 0.95); z-index: 2147483646; align-items: center; justify-content: center; flex-direction: column; gap: 20px;
+      background: rgba(5, 8, 20, 0.95); z-index: 2147483646; align-items: center; justify-content: center; flex-direction: column; gap: 20px;
     }
     .loading-overlay.active { display: flex; }
     .loading-card-box {
-      background: rgba(18, 24, 42, 0.98); border: 1px solid rgba(56, 189, 248, 0.5);
-      padding: 34px 26px; border-radius: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 90vw; text-align: center;
+      background: rgba(15, 22, 44, 0.98); border: 1.5px dashed var(--accent);
+      padding: 32px 24px; border-radius: 24px; display: flex; flex-direction: column; align-items: center; gap: 15px; max-width: 90vw; text-align: center;
     }
     .spinner {
-      width: 52px; height: 52px; border: 4px solid rgba(56, 189, 248, 0.2);
+      width: 50px; height: 50px; border: 4px solid rgba(56, 189, 248, 0.2);
       border-top: 4px solid var(--accent); border-right: 4px solid var(--gold); border-radius: 50%;
       animation: neonSpin 0.65s linear infinite !important;
     }
 
     .claim-success-modal, .guide-modal, .settings-modal, .event-popup-modal, .levelup-modal, .pin-vault-modal, .custom-prompt-modal {
       display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(2, 4, 10, 0.9); z-index: 2000000; align-items: center; justify-content: center; padding: 18px;
+      background: rgba(4, 7, 18, 0.9); z-index: 2000000; align-items: center; justify-content: center; padding: 18px;
     }
     .claim-success-modal.active, .guide-modal.active, .settings-modal.active, .event-popup-modal.active, .levelup-modal.active, .pin-vault-modal.active, .custom-prompt-modal.active { display: flex; }
     .claim-success-box, .guide-box, .settings-box, .event-popup-box, .levelup-box, .pin-vault-box, .custom-prompt-box {
-      background: var(--liquid-glass-card); border: 1px solid var(--accent);
-      padding: 22px 18px; border-radius: 24px; text-align: center; max-width: 390px; width: 100%; max-height: 86vh; overflow-y: auto; color: var(--text-main); position: relative;
+      background: var(--liquid-glass-card); border: 1.5px dashed var(--accent);
+      padding: 22px 18px; border-radius: 22px; text-align: center; max-width: 390px; width: 100%; max-height: 86vh; overflow-y: auto; color: var(--text-main); position: relative;
     }
     .cert-frame { background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(56, 189, 248, 0.12)); border: 2px dashed var(--gold); border-radius: 18px; padding: 16px; margin: 12px 0; }
 
-    /* ক্লিন টপ বার (ভল্ট অপশন সরানো হয়েছে) */
+    /* ─── ক্লিন টপ বার (বামে মেনু + প্রোফাইল, ডানে ব্যালেন্স + থিম + সিঙ্গেল সেটিংস) ─── */
     .top-bar { 
-      display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
-      background: rgba(8, 11, 20, 0.95); border-bottom: 1px solid var(--liquid-border-bot); position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+      background: rgba(9, 13, 28, 0.96); border-bottom: 1.5px dashed var(--dashed-border); position: sticky; top: 0; z-index: 100;
     }
-    .user-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .avatar-settings-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .under-avatar-settings-btn {
-      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--accent);
-      font-size: 8.5px; font-weight: 900; padding: 2px 6px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; line-height: 1.1;
-    }
-    .user-meta { display: flex; flex-direction: column; gap: 3px; cursor: pointer; min-width: 0; }
-    .user-name { font-size: 13.5px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 155px; }
+    .top-left-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .user-info { display: flex; align-items: center; gap: 8px; min-width: 0; cursor: pointer; }
+    .user-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .user-name { font-size: 13px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 118px; }
     .vip-pass-active-tag {
-      font-size: 8.5px; color: #4ade80; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.45); padding: 1px 6px; border-radius: 99px; font-weight: 900; display: none; width: fit-content;
+      font-size: 8px; color: #4ade80; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.45); padding: 1px 6px; border-radius: 99px; font-weight: 900; display: none; width: fit-content;
     }
-    .top-right-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .top-right-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .balance-pill { 
-      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.45); padding: 6px 12px; border-radius: 99px; display: flex; align-items: center; gap: 5px; font-weight: 900; color: var(--gold); font-size: 13px; cursor: pointer;
+      background: rgba(251, 191, 36, 0.12); border: 1.5px dashed var(--dashed-border-gold); padding: 5px 10px; border-radius: 99px; display: flex; align-items: center; gap: 4px; font-weight: 900; color: var(--gold); font-size: 12px; cursor: pointer;
     }
-    .corner-settings-btn {
-      width: 34px; height: 34px; border-radius: 50%; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--accent); font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    .icon-circle-btn {
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(56, 189, 248, 0.12); border: 1.5px dashed var(--dashed-border); color: var(--accent); font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
+    .icon-circle-btn:active { transform: scale(0.92); }
 
     .setting-row {
-      display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--liquid-border-side); border-radius: 14px; margin-bottom: 8px; text-align: left; gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px dashed var(--dashed-border); border-radius: 14px; margin-bottom: 8px; text-align: left; gap: 8px;
     }
     .setting-opt-group { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
     .setting-chip {
@@ -442,60 +510,59 @@
     .setting-chip.active { background: linear-gradient(135deg, var(--accent), #0284c7); color: #020617; border-color: transparent; }
 
     .live-ticker-wrap {
-      background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: var(--accent); overflow: hidden; white-space: nowrap;
+      background: rgba(56, 189, 248, 0.08); border: 1.5px dashed var(--dashed-border); border-radius: 12px; padding: 8px 12px; margin-bottom: 11px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: var(--accent); overflow: hidden; white-space: nowrap;
     }
     .ticker-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; flex-shrink: 0; }
 
     .streak-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
-    .streak-day-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 6px 2px; text-align: center; font-size: 9.5px; font-weight: 800; }
-    .streak-day-box.active { background: rgba(251, 191, 36, 0.2); border-color: var(--gold); color: var(--gold); }
-    .streak-day-box.claimed-done { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; color: #4ade80; }
+    .streak-day-box { background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.16); border-radius: 10px; padding: 6px 2px; text-align: center; font-size: 9.5px; font-weight: 800; }
+    .streak-day-box.active { border-style: solid; background: rgba(251, 191, 36, 0.2); border-color: var(--gold); color: var(--gold); }
+    .streak-day-box.claimed-done { border-style: solid; background: rgba(34, 197, 94, 0.2); border-color: #22c55e; color: #4ade80; }
 
     .bundle-pack-card {
-      background: linear-gradient(135deg, rgba(18, 24, 42, 0.95), rgba(30, 27, 75, 0.9)); border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 20px; padding: 16px; margin-bottom: 12px; position: relative; overflow: hidden; text-align: left;
+      background: linear-gradient(135deg, rgba(15, 22, 44, 0.96), rgba(30, 27, 75, 0.9)); border: 1.5px dashed var(--dashed-border-gold); border-radius: 20px; padding: 16px; margin-bottom: 12px; position: relative; overflow: hidden; text-align: left;
     }
     .bundle-discount-badge {
       position: absolute; top: 10px; right: 10px; background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 99px;
     }
     .battle-entry-card {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--liquid-border-side); border-radius: 16px; padding: 11px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.03); border: 1.5px dashed var(--dashed-border); border-radius: 16px; padding: 11px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
 
-    .container { padding: 14px; position: relative; z-index: 1; }
-    .notice-card { background: var(--liquid-glass); border: 1px solid var(--liquid-border-side); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 11.5px; color: #ffffff; font-weight: 600; cursor: pointer; }
-    .live-stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: var(--liquid-glass); border: 1px solid var(--liquid-border-side); border-radius: 18px; padding: 12px 6px; margin-bottom: 14px; text-align: center; }
+    .container { padding: 13px; position: relative; z-index: 1; }
+    .notice-card { background: var(--liquid-glass-card); border: 1.5px dashed var(--dashed-border-gold); border-radius: 14px; padding: 10px 13px; display: flex; align-items: center; gap: 10px; margin-bottom: 11px; font-size: 11.5px; color: #ffffff; font-weight: 600; cursor: pointer; }
+    .live-stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: var(--liquid-glass-card); border: 1.5px dashed var(--dashed-border); border-radius: 18px; padding: 12px 6px; margin-bottom: 14px; text-align: center; }
     .live-stat-item { display: flex; flex-direction: column; gap: 3px; }
     .live-stat-val { font-size: 15px; font-weight: 900; color: var(--accent); }
     .live-stat-lbl { font-size: 9px; color: var(--text-sub); font-weight: 800; text-transform: uppercase; }
 
-    .daily-card { background: linear-gradient(135deg, rgba(25, 33, 56, 0.88), rgba(15, 23, 42, 0.92)); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 15px 16px; margin-bottom: 14px; }
-    .daily-card-top { display: flex; align-items: center; justify-content: space-between; }
-    .daily-btn { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #020617; border: none; padding: 9px 16px; border-radius: 12px; font-weight: 900; font-size: 12px; cursor: pointer; }
+    .daily-card { background: linear-gradient(135deg, rgba(20, 30, 58, 0.92), rgba(13, 19, 38, 0.96)); border: 1.5px dashed var(--dashed-border-gold); border-radius: 20px; padding: 15px; margin-bottom: 14px; }
+    .daily-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .daily-btn { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #020617; border: none; padding: 9px 15px; border-radius: 12px; font-weight: 900; font-size: 12px; cursor: pointer; }
     .daily-btn:active { transform: scale(0.95); }
     .daily-btn:disabled { background: #334155 !important; color: #94a3b8 !important; cursor: not-allowed; }
 
     .guide-btn {
-      width: 100%; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.5); color: var(--accent); padding: 11px; border-radius: 15px; font-weight: 800; font-size: 12.5px; margin-bottom: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; background: rgba(56, 189, 248, 0.14); border: 1.5px dashed var(--dashed-border); color: var(--accent); padding: 11px; border-radius: 15px; font-weight: 800; font-size: 12.5px; margin-bottom: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .search-box { width: 100%; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--liquid-border-side); background: var(--liquid-glass); color: #ffffff; font-size: 12.5px; font-weight: 600; margin-bottom: 9px; outline: none; }
+    .search-box { width: 100%; padding: 11px 15px; border-radius: 14px; border: 1.5px dashed var(--dashed-border); background: var(--liquid-glass-card); color: #ffffff; font-size: 12.5px; font-weight: 600; margin-bottom: 9px; outline: none; }
     .filter-pills { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
     .filter-pills::-webkit-scrollbar { display: none; }
-    .filter-pill { padding: 6px 11px; border-radius: 99px; font-size: 10.5px; font-weight: 800; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: var(--text-sub); cursor: pointer; white-space: nowrap; }
-    .filter-pill.active { background: rgba(251, 191, 36, 0.18); border-color: var(--gold); color: var(--gold); }
+    .filter-pill { padding: 6px 11px; border-radius: 99px; font-size: 10.5px; font-weight: 800; background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.18); color: var(--text-sub); cursor: pointer; white-space: nowrap; }
+    .filter-pill.active { border-style: solid; background: rgba(251, 191, 36, 0.18); border-color: var(--gold); color: var(--gold); }
 
     /* কার্ড ও ফাস্ট কম্প্রেসড থাম্বনেইল */
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
-    .card { background: var(--liquid-glass-card); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--liquid-border-side); position: relative; content-visibility: auto; contain-intrinsic-size: 250px; }
+    .card { background: var(--liquid-glass-card); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; border: 1.5px dashed var(--dashed-border); position: relative; content-visibility: auto; contain-intrinsic-size: 250px; }
     .card-thumb-wrap {
       position: relative; width: 100%; height: 128px; overflow: hidden;
       background: linear-gradient(90deg, #0b101f 25%, #162038 50%, #0b101f 75%);
-      background-size: 200% 100%;
-      animation: imgShimmer 1.4s infinite linear;
+      background-size: 200% 100%; animation: imgShimmer 1.4s infinite linear;
     }
     .card-thumb-wrap.img-loaded { animation: none; background: #0b101f; }
     .card img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; display: block; opacity: 0; transition: opacity 0.25s ease; }
     .card img.loaded { opacity: 1; }
-    .card.xml-fullwidth-card { grid-column: span 2; border-radius: 22px; }
+    .card.xml-fullwidth-card { grid-column: span 2; border-radius: 20px; }
     .card.xml-fullwidth-card .card-thumb-wrap { height: 195px; background: #050814; display: flex; align-items: center; justify-content: center; }
     .card.xml-fullwidth-card .card-body { padding: 13px 15px; }
 
@@ -513,57 +580,47 @@
     .zip-pass-badge { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; font-size: 9.5px; font-weight: 800; padding: 3px 8px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
     .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .price-tag { font-size: 13px; color: var(--gold); font-weight: 900; white-space: nowrap; }
-    .btn-claim { background: linear-gradient(135deg, var(--accent), #0284c7); color: #030712; border: none; padding: 9px 12px; border-radius: 11px; font-size: 11.5px; font-weight: 900; cursor: pointer; width: 100%; text-align: center; }
-
-    .load-more-wrap { grid-column: span 2; text-align: center; padding: 10px 0 4px; }
+    .btn-claim { background: linear-gradient(135deg, var(--accent), #0284c7); color: #030712; border: none; padding: 9px 10px; border-radius: 11px; font-size: 11px; font-weight: 900; cursor: pointer; width: 100%; text-align: center; }
 
     /* AI স্টুডিও আউটপুট বক্স */
     .ai-output-box {
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px dashed rgba(56, 189, 248, 0.45);
-      border-radius: 13px;
-      padding: 11px;
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: #e2e8f0;
-      margin-top: 8px;
-      white-space: pre-wrap;
-      user-select: text;
+      background: rgba(0, 0, 0, 0.42); border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 13px; padding: 11px; font-size: 11.5px; line-height: 1.55;
+      color: #e2e8f0; margin-top: 8px; white-space: pre-wrap; user-select: text;
     }
 
     .wheel-container { position: relative; width: 205px; height: 205px; margin: 14px auto; display: flex; align-items: center; justify-content: center; }
     #wheelCanvas { width: 200px; height: 200px; border-radius: 50%; display: block; border: 3px solid rgba(251, 191, 36, 0.6); box-shadow: 0 0 20px rgba(56, 189, 248, 0.25); }
     .wheel-arrow { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 20px solid var(--danger); z-index: 20; }
 
-    .scratch-container { position: relative; width: 100%; height: 110px; margin: 10px auto; border-radius: 16px; overflow: hidden; border: 1px solid rgba(251, 191, 36, 0.5); }
+    .scratch-container { position: relative; width: 100%; height: 110px; margin: 10px auto; border-radius: 16px; overflow: hidden; border: 1.5px dashed rgba(251, 191, 36, 0.5); }
     .scratch-reward { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0a0f1d; font-size: 16px; font-weight: 900; color: var(--gold); }
     #scratchCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer; }
 
     .view-page { display: none; }
-    .view-page.active { display: block; }
+    .view-page.active { display: block; animation: fadeInPage 0.22s ease; }
 
-    .stat-card { background: var(--liquid-glass); border: 1px solid var(--liquid-border-side); padding: 18px; border-radius: 20px; margin-bottom: 14px; text-align: center; }
-    .stat-number { font-size: 34px; font-weight: 900; color: var(--gold); margin: 6px 0; }
-    .refer-box { background: rgba(0, 0, 0, 0.5); border: 1px dashed rgba(56, 189, 248, 0.5); padding: 12px; border-radius: 14px; font-size: 12px; font-weight: 700; word-break: break-all; margin: 12px 0; color: #38bdf8; }
+    .stat-card { background: var(--liquid-glass-card); border: 1.5px dashed var(--dashed-border); padding: 17px; border-radius: 20px; margin-bottom: 14px; text-align: center; }
+    .stat-number { font-size: 32px; font-weight: 900; color: var(--gold); margin: 6px 0; }
+    .refer-box { background: rgba(0, 0, 0, 0.48); border: 1.5px dashed rgba(56, 189, 248, 0.5); padding: 12px; border-radius: 14px; font-size: 12px; font-weight: 700; word-break: break-all; margin: 12px 0; color: #38bdf8; }
     
-    .action-btn { width: 100%; background: linear-gradient(135deg, var(--accent), #0284c7); color: #030712; padding: 13px; font-size: 13.5px; font-weight: 900; border: none; border-radius: 15px; cursor: pointer; text-align: center; }
-    .task-item { display: flex; justify-content: space-between; align-items: center; padding: 13px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 15px; margin-bottom: 9px; gap: 8px; }
+    .action-btn { width: 100%; background: linear-gradient(135deg, var(--accent), #0284c7); color: #030712; padding: 12px; font-size: 13px; font-weight: 900; border: none; border-radius: 14px; cursor: pointer; text-align: center; }
+    .task-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--dashed-border); border-radius: 14px; margin-bottom: 9px; gap: 8px; }
     .unlocked-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; text-align: left; }
-    .unlocked-item { display: flex; justify-content: space-between; align-items: center; padding: 11px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; font-size: 12px; color: #ffffff; font-weight: 700; gap: 8px; }
+    .unlocked-item { display: flex; justify-content: space-between; align-items: center; padding: 11px; background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--dashed-border); border-radius: 14px; font-size: 12px; color: #ffffff; font-weight: 700; gap: 8px; }
 
-    /* লিডারবোর্ড ও র‍্যাংক কার্ডে নিওন প্রোফাইল */
     .lb-user-card {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 11px 12px; background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.11); border-radius: 16px;
+      padding: 11px 12px; background: var(--liquid-glass-card);
+      border: 1.5px dashed var(--dashed-border); border-radius: 16px;
       margin-bottom: 9px; gap: 10px;
     }
     .lb-user-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .lb-pos-num { font-size: 13px; font-weight: 900; color: var(--gold); min-width: 24px; text-align: center; }
+    .lb-pos-num { font-size: 13px; font-weight: 900; color: var(--gold); min-width: 26px; text-align: center; }
 
     .admin-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11.5px; text-align: left; }
-    .admin-table th { background: rgba(255, 255, 255, 0.06); color: var(--accent); padding: 9px 6px; border-bottom: 1px solid rgba(255,255,255,0.1); font-weight: 800; white-space: nowrap; }
-    .admin-table td { padding: 9px 6px; border-bottom: 1px solid rgba(255,255,255,0.04); color: #ffffff; font-weight: 600; }
+    .admin-table th { background: rgba(255, 255, 255, 0.06); color: var(--accent); padding: 9px 6px; border-bottom: 1px dashed var(--dashed-border); font-weight: 800; white-space: nowrap; }
+    .admin-table td { padding: 9px 6px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #ffffff; font-weight: 600; }
     .badge-count { background: rgba(34, 197, 94, 0.18); color: #4ade80; padding: 3px 6px; border-radius: 8px; font-weight: 900; }
     .badge-rev { background: rgba(251, 191, 36, 0.18); color: var(--gold); padding: 3px 6px; border-radius: 8px; font-weight: 900; }
 
@@ -571,23 +628,41 @@
     .sub-dl-btn { background: linear-gradient(135deg, #22c55e, #16a34a); color: #ffffff; border: none; padding: 6px 10px; border-radius: 8px; font-size: 10.5px; font-weight: 900; cursor: pointer; white-space: nowrap; }
     .sub-accept-btn { background: linear-gradient(135deg, #fbbf24, #d97706); color: #020617; border: none; padding: 6px 10px; border-radius: 8px; font-size: 10px; font-weight: 900; cursor: pointer; white-space: nowrap; margin-top: 4px; }
 
-    .mini-input { width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.45); color: #fff; font-size: 12px; font-weight: 700; outline: none; margin-bottom: 8px; }
+    .mini-input { width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px dashed rgba(56, 189, 248, 0.4); background: rgba(0,0,0,0.42); color: #fff; font-size: 12px; font-weight: 700; outline: none; margin-bottom: 8px; }
     .color-swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
     .color-swatch-item { height: 44px; border-radius: 12px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; font-size: 9px; font-weight: 900; color: #fff; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
 
     .preview-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.94); z-index: 2500; flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 12px; }
     .preview-modal.active { display: flex; }
-    .preview-modal img, .preview-modal video { max-width: 100%; max-height: 74vh; border-radius: 16px; border: 1px solid rgba(255,255,255,0.2); background: #000; }
+    .preview-modal img, .preview-modal video { max-width: 100%; max-height: 74vh; border-radius: 16px; border: 1.5px dashed var(--accent); background: #000; }
     .preview-close { position: absolute; top: 16px; right: 20px; font-size: 32px; color: #fff; cursor: pointer; z-index: 2600; }
     .preview-zoom-controls { display: flex; gap: 8px; z-index: 2600; flex-wrap: wrap; justify-content: center; }
 
+    /* ─── সার্কুলার ড্যাশড বটম নেভিগেশন (Bot Market BD স্টাইল) ─── */
     .bottom-nav { 
-      position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: var(--dock-glass); border-top: 1px solid var(--liquid-border-bot); 
-      display: flex; justify-content: space-around; align-items: center; z-index: 200;
+      position: fixed; bottom: 0; left: 0; right: 0; height: 74px;
+      background: var(--dock-glass); border-top: 1.5px dashed var(--dashed-border); 
+      display: flex; justify-content: space-around; align-items: center; z-index: 200; padding: 0 4px;
     }
-    .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--text-dim); font-size: 10px; font-weight: 800; border: none; background: transparent; flex: 1; cursor: pointer; }
-    .nav-item.active { color: #ffffff; }
-    .nav-icon { font-size: 19px; }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; color: var(--text-dim); font-size: 9.5px; font-weight: 800;
+      border: none; background: transparent; flex: 1; cursor: pointer;
+    }
+    .nav-icon-ring {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px dashed rgba(148, 163, 184, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; transition: 0.2s ease;
+    }
+    .nav-item.active { color: var(--accent); }
+    .nav-item.active .nav-icon-ring {
+      border-style: solid;
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 12px var(--accent-glow);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body>
@@ -617,6 +692,25 @@
   <div class="apple-fluid-canvas"></div>
   <canvas id="confettiCanvas"></canvas>
   <div id="toast"><span id="toastIcon">⭐</span><span id="toastMsg">বার্তা</span></div>
+
+  <!-- স্লাইড-ইন সাইড মেনু (Drawer Menu) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeSideDrawer()"></div>
+  <div class="drawer-panel" id="sideDrawer">
+    <div class="drawer-head">
+      <div style="font-size: 14px; font-weight: 900; color: var(--gold);">💎 VIP Menu</div>
+      <button class="icon-circle-btn" onclick="closeSideDrawer()" style="width: 30px; height: 30px; font-size: 14px;">✕</button>
+    </div>
+    <button class="drawer-item" onclick="closeSideDrawer(); switchNav('pageHome', document.querySelectorAll('.bottom-nav .nav-item')[0])">💎 হোম ও রিসোর্স</button>
+    <button class="drawer-item" onclick="closeSideDrawer(); switchNav('pageAds', document.querySelectorAll('.bottom-nav .nav-item')[1])">📺 টাস্ক, স্পিন ও মিশন</button>
+    <button class="drawer-item" onclick="closeSideDrawer(); switchNav('pageLeaderboard', document.querySelectorAll('.bottom-nav .nav-item')[2])">🏆 লাইভ লিডারবোর্ড</button>
+    <button class="drawer-item" onclick="closeSideDrawer(); switchNav('pageRefer', document.querySelectorAll('.bottom-nav .nav-item')[3])">🤝 রেফার করে আয় (+৫০🪙)</button>
+    <button class="drawer-item" onclick="closeSideDrawer(); switchNav('pageHome', document.querySelectorAll('.bottom-nav .nav-item')[0]); switchCategory('tools', document.getElementById('tabBtn-tools'))">🤖 AI স্টুডিও ও QR টুলস</button>
+    <button class="drawer-item" onclick="closeSideDrawer(); openPinVaultModal()">🔐 সিক্রেট ভিআইপি ভল্ট</button>
+    <button class="drawer-item" onclick="closeSideDrawer(); openCreatorUploadModal()">📤 ফাইল আপলোড (+৫০🪙)</button>
+    <button class="drawer-item" onclick="closeSideDrawer(); openGuideModal()">📖 ব্যবহারের গাইড ও ভিডিও</button>
+    <button class="drawer-item" onclick="closeSideDrawer(); openSettingsModal()">⚙️ অ্যাপ সেটিংস ও ভাষা</button>
+    <button class="drawer-item" onclick="closeSideDrawer(); openSupport()">💬 সাপোর্ট গ্রুপ</button>
+  </div>
 
   <!-- ৫ সেকেন্ডের লোডিং ওভারলে -->
   <div class="loading-overlay" id="loadingOverlay">
@@ -830,24 +924,24 @@
       <div style="font-size: 38px; margin-bottom: 6px;">📖</div>
       <h3 style="font-size: 16px; font-weight: 900; color: var(--gold); margin-bottom: 12px;">অ্যাপ ও বট ব্যবহারের সম্পূর্ণ গাইড</h3>
       <div style="font-size: 12px; color: var(--text-sub); text-align: left; line-height: 1.6; display: flex; flex-direction: column; gap: 10px;">
-        <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+        <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:12px; border:1px dashed var(--dashed-border);">
           <b style="color:#38bdf8;">১. কীভাবে ফ্রি কয়েন আর্ন করবেন?</b><br>
-          • প্রতিদিন <b>৭-দিনের স্ট্রিক চেক-ইন</b>, <b>প্রতি ২ ঘণ্টা পর পর লাকি স্পিন</b>, <b>ডেইলি কুইজ</b> ও <b>স্ক্র্যাচ কার্ড</b> থেকে কয়েন পাবেন।<br>
+          • প্রতিদিন <b>৭-দিনের স্ট্রিক চেক-ইন</b>, <b>প্রতি ২ ঘণ্টা পর পর লাকি স্পিন</b>, <b>ডেইলি কুইজ</b>, <b>অ্যাড মিশন</b> ও <b>স্ক্র্যাচ কার্ড</b> থেকে কয়েন পাবেন।<br>
           • <b>টাস্ক</b> মেনু থেকে বিজ্ঞাপন দেখে প্রতিবার <b>+২০ কয়েন</b> এবং চ্যানেলে জয়েন করে +১৫ কয়েন পাবেন।<br>
           • <b>রেফার</b> করে প্রতি বন্ধুর জন্য পাবেন +৫০ কয়েন এবং মাইলস্টোন বোনাস!
         </div>
-        <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+        <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:12px; border:1px dashed var(--dashed-border);">
           <b style="color:#fbbf24;">২. কীভাবে ফাইল ডাউনলোড করবেন?</b><br>
           • পছন্দের PLP, Font বা XML ফাইলের নিচের <b>"ডাউনলোড করুন ⚡"</b> বাটনে চাপ দিন।<br>
-          • ৫ সেকেন্ড অপেক্ষা ও বিজ্ঞাপন শেষ হওয়া মাত্রই ফাইল স্বয়ংক্রিয়ভাবে আপনার <b>টেলিগ্রাম বট ইনবক্সে</b> চলে যাবে! (DIAMOND VIP মেম্বাররা পেইড ফাইলে ২০% ডিসকাউন্ট পাবেন!)
+          • ৫ সেকেন্ড অপেক্ষা ও বিজ্ঞাপন শেষ হওয়া মাত্রই ফাইল স্বয়ংক্রিয়ভাবে আপনার <b>টেলিগ্রাম বট ইনবক্সে</b> চলে যাবে! (DIAMOND VIP মেম্বাররা ২০% এবং ROYAL VIP মেম্বাররা ৩০% ডিসকাউন্ট পাবেন!)
         </div>
-        <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+        <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:12px; border:1px dashed var(--dashed-border);">
           <b style="color:#4ade80;">🎬 ৩. কয়েন ব্যাংক (৩ দিনে +২০% লাভ) ও ভিডিও টিউটোরিয়াল:</b><br>
           • প্রোফাইল পেজের <b>কয়েন ব্যাংকে</b> কয়েন জমা রাখলে লাইভ কাউন্টডাউন চলবে এবং ৩ দিন পূর্ণ হলেই আসল কয়েনের সাথে +২০% লাভসহ উত্তোলন করতে পারবেন!<br>
           <button class="daily-btn" onclick="closeGuideModal(); openMediaPreview('https://www.youtube.com/shorts/1X3jihLvjY0', true);" style="margin-top:6px; width:100%; padding:8px;">▶️ ভিডিও টিউটোরিয়াল প্লে করুন</button>
         </div>
-        <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
-          <b style="color:#c084fc;">৪. প্রোমো, গিফট কোড ও সিক্রেট ভল্ট (টাস্ক ও প্রোফাইল পেজে):</b><br>
+        <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:12px; border:1px dashed var(--dashed-border);">
+          <b style="color:#c084fc;">৪. প্রোমো, গিফট কোড ও সিক্রেট ভল্ট:</b><br>
           • চ্যানেলের প্রোমো কোড (প্রথম ৫ জনের জন্য), ব্যক্তিগত গিফট কোড এবং সিক্রেট পিন ভল্ট সরাসরি <b>টাস্ক</b> বা <b>প্রোফাইল</b> পেজ থেকে রিডিম করতে পারবেন!
         </div>
       </div>
@@ -855,30 +949,31 @@
     </div>
   </div>
 
-  <!-- টপ বার: ক্লিন ও প্রিমিয়াম (ঘূর্ণায়মান নিওন রিং + কালারফুল ব্যাজ + ব্যালেন্স) -->
+  <!-- ক্লিন টপ বার (প্রোফাইলের নিচের ডাবল সেটিংস বাটন বাদ দেওয়া হয়েছে) -->
   <div class="top-bar">
-    <div class="user-info">
-      <div class="avatar-settings-col">
-        <div id="topAvatarRing" class="neon-avatar-ring ring-bronze" style="width: 46px; height: 46px; cursor: pointer;" onclick="switchNav('pageProfile', document.querySelectorAll('.bottom-nav .nav-item')[4])">
+    <div class="top-left-group">
+      <button class="icon-circle-btn" onclick="openSideDrawer()" title="মেনু">☰</button>
+      <div class="user-info" onclick="switchNav('pageProfile', document.querySelectorAll('.bottom-nav .nav-item')[4])">
+        <div id="topAvatarRing" class="neon-avatar-ring ring-bronze" style="width: 40px; height: 40px;">
           <div class="neon-avatar-inner">
             <img id="uAvatarImg" src="" alt="avatar" style="display: none;" onerror="handleAvatarError(this, 'uAvatarText')">
-            <span class="neon-avatar-initial" id="uAvatarText" style="font-size: 16px;">U</span>
+            <span class="neon-avatar-initial" id="uAvatarText" style="font-size: 15px;">U</span>
           </div>
         </div>
-        <button class="under-avatar-settings-btn" onclick="openSettingsModal()" id="btnUnderAvatarSet">⚙️ সেটিংস</button>
-      </div>
-      <div class="user-meta" onclick="switchNav('pageProfile', document.querySelectorAll('.bottom-nav .nav-item')[4])">
-        <span class="user-name" id="uName">VIP সদস্য</span>
-        <span class="rank-badge-pill rank-bronze" id="uBadge">⭐ BRONZE VIP</span>
-        <span class="vip-pass-active-tag" id="topVipPassTag">👑 ROYAL PASS ACTIVE</span>
+        <div class="user-meta">
+          <span class="user-name" id="uName">VIP সদস্য</span>
+          <span class="rank-badge-pill rank-bronze" id="uBadge">⭐ BRONZE VIP</span>
+          <span class="vip-pass-active-tag" id="topVipPassTag">👑 ROYAL PASS</span>
+        </div>
       </div>
     </div>
     <div class="top-right-actions">
-      <div class="balance-pill" onclick="refreshUserDataManual()" title="রিফ্রেশ করতে ট্যাপ করুন">🪙 <span id="uCoins">0</span> 🔄</div>
-      <button class="corner-settings-btn" onclick="openSettingsModal()" title="সেটিংস">⚙️</button>
+      <div class="balance-pill" onclick="refreshUserDataManual()" title="রিফ্রেশ করুন">🪙 <span id="uCoins">0</span></div>
+      <button class="icon-circle-btn" id="quickThemeBtn" onclick="toggleQuickLightDark()" title="থিম বদলান">🌙</button>
+      <button class="icon-circle-btn" onclick="openSettingsModal()" title="সেটিংস">⚙️</button>
     </div>
   </div>
-
+<!-- ==================== পার্ট ১ শেষ (এর ঠিক নিচেই পার্ট ২ বসবে) ==================== -->
   <!-- মূল কন্টেইনার -->
   <div class="container">
 
@@ -888,10 +983,30 @@
       <span id="liveActivityTickerText" style="overflow: hidden; text-overflow: ellipsis; transition: opacity 0.35s ease;">🔥 স্বাগতম! লাইভ ডাউনলোড আপডেট লোড হচ্ছে...</span>
     </div>
 
-    <!-- হোমপেজ শুরু -->
+    <!-- ==================== হোমপেজ শুরু ==================== -->
     <div id="pageHome" class="view-page active">
 
-      <!-- ৩টি বড় গোল নিওন রোটেশন বাটন (উজ্জ্বল লেখা ও ঘূর্ণায়মান নিওন আলো) -->
+      <!-- কুইক অ্যাকশন ৪-কলাম ড্যাশড আইকন গ্রিড (Bot Market BD স্টাইল) -->
+      <div class="quick-action-grid">
+        <button class="quick-box-btn" onclick="switchNav('pageAds', document.querySelectorAll('.bottom-nav .nav-item')[1])">
+          <span class="quick-box-ico">🎯</span>
+          <span class="quick-box-lbl">মিশন</span>
+        </button>
+        <button class="quick-box-btn" onclick="switchNav('pageAds', document.querySelectorAll('.bottom-nav .nav-item')[1]); setTimeout(()=>document.getElementById('wheelCanvas')?.scrollIntoView({behavior:'smooth'}),150)">
+          <span class="quick-box-ico">🎡</span>
+          <span class="quick-box-lbl">স্পিন</span>
+        </button>
+        <button class="quick-box-btn" onclick="openPinVaultModal()">
+          <span class="quick-box-ico">🔐</span>
+          <span class="quick-box-lbl">ভল্ট</span>
+        </button>
+        <button class="quick-box-btn" onclick="switchNav('pageProfile', document.querySelectorAll('.bottom-nav .nav-item')[4]); setTimeout(()=>document.getElementById('vipPassStatusBadge')?.scrollIntoView({behavior:'smooth'}),150)">
+          <span class="quick-box-ico">👑</span>
+          <span class="quick-box-lbl">Royal VIP</span>
+        </button>
+      </div>
+
+      <!-- ৩টি বড় গোল নিওন রোটেশন বাটন (PLP • FONT • XML) -->
       <div class="hero-neon-orbs">
         <button class="orb-btn-wrap active" id="tabBtn-plp" onclick="switchCategory('plp', this)">
           <div class="orb-circle orb-plp">
@@ -950,6 +1065,7 @@
 
       <!-- কম্বো প্যাক বা বান্ডেল অফার সেকশন -->
       <div id="comboBundleSection" style="display: none;">
+        <div style="text-align: center;"><span class="pill-section-header pill-header-gold">📦 প্রিমিয়াম কম্বো বান্ডেল প্যাক</span></div>
         <div class="bundle-pack-card animated-vip-card">
           <span class="bundle-discount-badge">🔥 ৩০% সাশ্রয়</span>
           <h3 style="font-size: 15px; font-weight: 900; color: var(--gold); margin-bottom: 4px;">📦 প্রিমিয়াম বাংলা ক্যালিগ্রাফি ও টাইপোগ্রাফি ফন্ট কম্বো প্যাক</h3>
@@ -992,9 +1108,10 @@
 
       <!-- সাপ্তাহিক ডিজাইন ব্যাটল ও ভোটিং কন্টেস্ট -->
       <div id="designBattleSection" style="display: none;">
+        <div style="text-align: center;"><span class="pill-section-header">⚔️ সাপ্তাহিক ডিজাইন ব্যাটল ও ভোটিং</span></div>
         <div class="stat-card animated-vip-card" style="text-align: left; padding: 15px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <h3 style="font-size: 14.5px; font-weight: 900; color: var(--gold);">⚔️ সাপ্তাহিক ডিজাইন ব্যাটল ও ভোটিং</h3>
+            <h3 style="font-size: 14.5px; font-weight: 900; color: var(--gold);">⚔️ ডিজাইন কন্টেস্ট</h3>
             <span class="badge-rev">🏆 পুরস্কার: ২০০ 🪙</span>
           </div>
           <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 11px;">
@@ -1011,8 +1128,9 @@
         </div>
       </div>
 
-      <!-- আপগ্রেডেড সুপার AI স্টুডিও ও ডিজাইনার টুলকিট -->
+      <!-- আপগ্রেডেড সুপার AI স্টুডিও, QR কোড জেনারেটর ও ডিজাইনার টুলকিট -->
       <div id="designerToolsSection" style="display: none;">
+        <div style="text-align: center;"><span class="pill-section-header">🤖 VIP AI স্টুডিও ও ডিজাইনার টুলস</span></div>
 
         <!-- ১. সুপার AI ইমেজ ও ডিজাইন প্রম্পট স্টুডিও -->
         <div class="stat-card animated-vip-card" style="text-align: left; padding: 15px;">
@@ -1044,7 +1162,23 @@
           <div id="aiStudioOutput" class="ai-output-box">✨ উপরে বিষয় ও স্টাইল সিলেক্ট করে "AI প্রম্পট তৈরি করুন" বাটনে চাপ দিন!</div>
         </div>
 
-        <!-- ২. AI ভাইরাল ক্যাপশন ও হ্যাশট্যাগ জেনারেটর -->
+        <!-- ২. পোস্টারের জন্য ইনস্ট্যান্ট QR কোড জেনারেটর -->
+        <div class="stat-card" style="text-align: left; padding: 15px;">
+          <h3 style="font-size: 14.5px; font-weight: 900; color: #4ade80; margin-bottom: 4px;">📱 পোস্টার ও বিজনেস কার্ড QR কোড জেনারেটর</h3>
+          <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 8px;">যেকোনো লিংক, ফোন নম্বর বা পেজের নাম লিখে হাই-কোয়ালিটি QR কোড তৈরি করুন:</p>
+          <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+            <input type="text" id="qrInputText" class="mini-input" placeholder="https://t.me/yourchannel বা ফোন নম্বর..." style="margin-bottom: 0;">
+            <button class="daily-btn" onclick="generateDesignerQrCode()" style="white-space: nowrap;">⚡ তৈরি করুন</button>
+          </div>
+          <div id="qrPreviewWrap" style="display: none; text-align: center; padding: 12px; background: rgba(255,255,255,0.05); border: 1px dashed var(--dashed-border); border-radius: 14px;">
+            <img id="qrGeneratedImg" src="" alt="QR Code" style="width: 150px; height: 150px; border-radius: 12px; background: #fff; padding: 6px;">
+            <div style="margin-top: 8px;">
+              <a id="qrDownloadLink" href="#" target="_blank" class="daily-btn" style="display: inline-block; text-decoration: none; padding: 7px 14px; font-size: 11px;">📥 QR ইমেজ ওপেন/সেভ করুন</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ৩. AI ভাইরাল ক্যাপশন ও হ্যাশট্যাগ জেনারেটর -->
         <div class="stat-card" style="text-align: left; padding: 15px;">
           <h3 style="font-size: 14.5px; font-weight: 900; color: var(--accent); margin-bottom: 4px;">✍️ AI ক্যাপশন ও ভাইরাল হ্যাশট্যাগ জেনারেটর</h3>
           <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 8px;">ফেসবুক, টিকটক, রিলস বা পোস্টারের জন্য মুহূর্তেই আকর্ষণীয় বাংলা ক্যাপশন ও ট্রেন্ডিং হ্যাশট্যাগ পান:</p>
@@ -1066,7 +1200,7 @@
 #IslamicStatus #BanglaTypography #VIPDesign</div>
         </div>
 
-        <!-- ৩. AI ডিজাইন লেআউট ও ফন্ট-কালার সাজেস্টার -->
+        <!-- ৪. AI ডিজাইন লেআউট ও ফন্ট-কালার সাজেস্টার -->
         <div class="stat-card" style="text-align: left; padding: 15px;">
           <h3 style="font-size: 14.5px; font-weight: 900; color: #c084fc; margin-bottom: 4px;">🧠 AI পোস্টার ও এডিটিং আইডিয়া অ্যাসিস্ট্যান্ট</h3>
           <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 8px;">PixelLab বা Alight Motion-এ কোন ডিজাইনে কোন কালার, ফন্ট ও ইফেক্ট মানাবে তা AI থেকে জেনে নিন:</p>
@@ -1083,7 +1217,7 @@
           <div id="aiDesignIdeaOutput" class="ai-output-box">🎯 ক্যাটাগরি সিলেক্ট করে "আইডিয়া দিন" বাটনে ক্লিক করলে সম্পূর্ণ কালার, ফন্ট ও লেআউট গাইড পাবেন!</div>
         </div>
 
-        <!-- ৪. বাংলা ইউনিকোড ⇄ বিজয় (ANSI) ফন্ট কনভার্টার -->
+        <!-- ৫. বাংলা ইউনিকোড ⇄ বিজয় (ANSI) ফন্ট কনভার্টার -->
         <div class="stat-card" style="text-align: left; padding: 15px;">
           <h3 style="font-size: 14.5px; font-weight: 800; color: #38bdf8; margin-bottom: 6px;">🔤 বাংলা ইউনিকোড ⇄ বিজয় (ANSI) ফন্ট কনভার্টার</h3>
           <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 8px;">পিক্সেলল্যাবে স্টাইলিশ বাংলা ANSI ফন্ট ব্যবহারের জন্য যুক্তবর্ণ ও রেফসহ কনভার্ট করুন:</p>
@@ -1095,7 +1229,7 @@
           <input type="text" id="banglaBijoyOutput" class="mini-input" placeholder="কনভার্ট হওয়া বিজয় ফন্ট কোড এখানে দেখাবে..." readonly style="margin-bottom: 0;">
         </div>
 
-        <!-- ৫. AI কালার প্যালেট জেনারেটর -->
+        <!-- ৬. AI কালার প্যালেট জেনারেটর -->
         <div class="stat-card" style="text-align: left; padding: 15px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
             <h3 style="font-size: 14px; font-weight: 800; color: var(--accent);">🎨 AI প্রিমিয়াম কালার প্যালেট</h3>
@@ -1114,7 +1248,7 @@
           </div>
         </div>
 
-        <!-- ৬. স্টাইলিশ টেক্সট জেনারেটর -->
+        <!-- ৭. স্টাইলিশ টেক্সট জেনারেটর -->
         <div class="stat-card" style="text-align: left; padding: 15px;">
           <h3 style="font-size: 14px; font-weight: 800; color: #4ade80; margin-bottom: 6px;">✨ ১০+ ভিআইপি স্টাইলিশ টেক্সট জেনারেটর</h3>
           <input type="text" id="fancyTextInput" class="mini-input" placeholder="ইংরেজি নাম লিখুন (যেমন: Adom Ali)..." oninput="generateFancyText(this.value)">
@@ -1124,16 +1258,23 @@
 
       <div id="loading" style="text-align:center; padding:30px; color:#fff; font-weight: 700;">লোড হচ্ছে... ⏳</div>
       <div class="grid" id="resourceGrid"></div>
+
+      <!-- লাইভ ডিজিটাল ঘড়ি ও তারিখ উইজেট (Bot Market BD স্টাইল) -->
+      <div class="live-clock-widget">
+        <div class="clock-date-txt" id="liveClockDate">Loading Date...</div>
+        <div class="clock-time-txt" id="liveClockTime">00:00:00 AM</div>
+      </div>
     </div>
 
-    <!-- টাস্ক ও আর্নিং পেজ -->
+    <!-- ==================== টাস্ক ও আর্নিং পেজ ==================== -->
     <div id="pageAds" class="view-page">
-      
+      <div style="text-align: center;"><span class="pill-section-header">🎯 টাস্ক, মিশন ও ফ্রি কয়েন</span></div>
+
       <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; margin-bottom: 14px;">
         <button class="guide-btn" id="btnMainGuide" onclick="openGuideModal()" style="margin-bottom: 0; padding: 11px 8px; font-size: 12px;">
           <span>💡</span><span id="txtMainGuide">ব্যবহারের গাইড ও ভিডিও</span>
         </button>
-        <button class="guide-btn" onclick="openCreatorUploadModal()" style="margin-bottom: 0; padding: 11px 8px; font-size: 12px; background: rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.5); color: var(--gold);">
+        <button class="guide-btn" onclick="openCreatorUploadModal()" style="margin-bottom: 0; padding: 11px 8px; font-size: 12px; background: rgba(251, 191, 36, 0.14); border-color: var(--dashed-border-gold); color: var(--gold);">
           <span>📤</span><span>ফাইল আপলোড (+৫০🪙)</span>
         </button>
       </div>
@@ -1179,7 +1320,7 @@
 
       <div class="stat-card" style="text-align: left;">
         <h3 style="font-size: 14.5px; font-weight: 800; margin-bottom: 8px; color: #fff;">🚀 স্পেশাল চ্যানেল টাস্ক</h3>
-        <div class="task-item">
+        <div class="task-item" style="margin-bottom: 0;">
           <div>
             <div style="font-size: 13px; font-weight: 800; color: #fff;">অফিসিয়াল টেলিগ্রাম চ্যানেল</div>
             <div style="font-size: 11px; color: var(--gold); margin-top: 2px; font-weight: 700;">পুরস্কার: +১৫ কয়েন</div>
@@ -1188,7 +1329,7 @@
         </div>
       </div>
 
-      <!-- প্রোমো, গিফট কোড ও সিক্রেট ভিআইপি ভল্ট (টপ বার থেকে সরিয়ে এখানে বসানো হয়েছে) -->
+      <!-- প্রোমো, গিফট কোড ও সিক্রেট ভিআইপি ভল্ট -->
       <div class="stat-card animated-vip-card" style="text-align: left;">
         <h3 style="font-size: 14.5px; font-weight: 800; margin-bottom: 4px; color: var(--gold);">🎁 প্রোমো, গিফট কোড ও সিক্রেট ভল্ট</h3>
         <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 10px;">চ্যানেলের প্রোমো কোড (প্রথম ৫ জন) অথবা আপনার ব্যক্তিগত গিফট কোড এখানে রিডিম করুন:</p>
@@ -1196,16 +1337,45 @@
           <input type="text" id="promoCodeInput" class="mini-input" placeholder="কোড লিখুন (যেমন: VIP50)" style="margin-bottom: 0; text-transform: uppercase;">
           <button class="daily-btn" onclick="redeemPromoInApp('promoCodeInput')" style="white-space: nowrap; padding: 0 18px;">রিডিম ⚡</button>
         </div>
-        <button class="daily-btn" onclick="openPinVaultModal()" style="width: 100%; background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.22)); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.5);">🔐 সিক্রেট ভিআইপি পিন ভল্ট আনলক করুন</button>
+        <button class="daily-btn" onclick="openPinVaultModal()" style="width: 100%; background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.22)); color: #e9d5ff; border: 1px dashed rgba(192, 132, 252, 0.6);">🔐 সিক্রেট ভিআইপি পিন ভল্ট আনলক করুন</button>
       </div>
 
+      <!-- বিজ্ঞাপন দেখা + স্টেপ-বাই-স্টেপ অ্যাড মিশন (1 - 2 - 3 - 4) -->
       <div class="stat-card">
-        <span style="font-size:36px; display:inline-block; animation: pulseLogo 1.8s infinite;">💎</span>
-        <h2 style="font-size:17px; font-weight: 800; margin: 6px 0; color: #fff;" id="txtAdBoxTitle">বিজ্ঞাপন দেখে কয়েন সংগ্রহ</h2>
+        <span style="font-size:34px; display:inline-block; animation: pulseLogo 1.8s infinite;">💎</span>
+        <h2 style="font-size:17px; font-weight: 800; margin: 4px 0; color: #fff;" id="txtAdBoxTitle">বিজ্ঞাপন দেখে কয়েন সংগ্রহ</h2>
         <p style="font-size:12px; color:var(--text-sub);" id="txtAdBoxSub">সম্পূর্ণ বিজ্ঞাপনটি দেখলে ওয়ালেটে ২০টি কয়েন যোগ হবে।</p>
         <div class="stat-number" id="adLimitDisplay">30/30</div>
         <p style="font-size:10.5px; color:var(--text-dim); text-transform: uppercase; font-weight: 800;">আজকের অবশিষ্ট অ্যাড সীমা</p>
-        <button class="action-btn" id="btnWatchMonetag" onclick="watchVipAd()" style="margin-top: 12px;">
+
+        <!-- স্টেপ-বাই-স্টেপ ডেইলি অ্যাড মিশন -->
+        <div style="margin-top: 12px; text-align: left;">
+          <div style="font-size: 11px; font-weight: 800; color: var(--accent);">🏆 আজকের অ্যাড মিশন বোনাস (ট্যাপ করে ক্লেইম করুন):</div>
+          <div class="mission-steps-row">
+            <div class="mission-step-card" id="adMissionBox1" onclick="claimAdMissionStep(5, 25, 1)">
+              <span class="mission-num-circle">1</span>
+              <span style="font-size: 9.5px; font-weight: 800; color: #fff;">৫ অ্যাড</span>
+              <span style="font-size: 9.5px; font-weight: 900; color: var(--gold);">+25🪙</span>
+            </div>
+            <div class="mission-step-card" id="adMissionBox2" onclick="claimAdMissionStep(10, 60, 2)">
+              <span class="mission-num-circle">2</span>
+              <span style="font-size: 9.5px; font-weight: 800; color: #fff;">১০ অ্যাড</span>
+              <span style="font-size: 9.5px; font-weight: 900; color: var(--gold);">+60🪙</span>
+            </div>
+            <div class="mission-step-card" id="adMissionBox3" onclick="claimAdMissionStep(15, 100, 3)">
+              <span class="mission-num-circle">3</span>
+              <span style="font-size: 9.5px; font-weight: 800; color: #fff;">১৫ অ্যাড</span>
+              <span style="font-size: 9.5px; font-weight: 900; color: var(--gold);">+100🪙</span>
+            </div>
+            <div class="mission-step-card" id="adMissionBox4" onclick="claimAdMissionStep(25, 180, 4)">
+              <span class="mission-num-circle">4</span>
+              <span style="font-size: 9.5px; font-weight: 800; color: #fff;">২৫ অ্যাড</span>
+              <span style="font-size: 9.5px; font-weight: 900; color: var(--gold);">+180🪙</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="action-btn" id="btnWatchMonetag" onclick="watchVipAd()" style="margin-top: 6px;">
           🎬 বিজ্ঞাপন দেখুন (+২০ কয়েন)
         </button>
       </div>
@@ -1268,17 +1438,19 @@
       </div>
     </div>
 
-    <!-- লিডারবোর্ড পেজ -->
+    <!-- ==================== লিডারবোর্ড পেজ ==================== -->
     <div id="pageLeaderboard" class="view-page">
-      <div class="stat-card animated-vip-card">
-        <h3 style="font-size:16px; font-weight: 800; color: #fff;">🏆 শীর্ষ VIP ব্যবহারকারী</h3>
-        <p style="font-size:12px; color:var(--text-sub); margin-top: 3px;">নিওন প্রোফাইল, VIP র‍্যাংক ব্যাজ ও কয়েন সংগ্রহের তালিকা</p>
+      <div style="text-align: center;"><span class="pill-section-header pill-header-gold">🏆 শীর্ষ VIP কয়েন র‍্যাংকিং</span></div>
+      <!-- সবার উপরে ইউজারের নিজের প্রোফাইল ও র‍্যাংক নম্বর -->
+      <div id="myCoinRankBox"></div>
+      <div id="leaderboardList">
+        <p style="color: var(--text-sub); font-size: 12px; text-align: center; padding: 16px;">লোড হচ্ছে... ⏳</p>
       </div>
-      <div id="leaderboardList"></div>
     </div>
 
-    <!-- রেফার পেজ -->
+    <!-- ==================== রেফার পেজ ==================== -->
     <div id="pageRefer" class="view-page">
+      <div style="text-align: center;"><span class="pill-section-header pill-header-green">🤝 রেফার করে আনলিমিটেড আয়</span></div>
       <div class="stat-card animated-vip-card">
         <span style="font-size:32px;">🤝</span>
         <h2 style="font-size:17px; font-weight: 800; margin: 6px 0; color: #fff;">বন্ধুকে রেফার করে আয়</h2>
@@ -1310,33 +1482,36 @@
         </div>
       </div>
 
-      <div class="stat-card" style="margin-top: 16px; padding: 16px;">
+      <div class="stat-card" style="margin-top: 16px; padding: 15px;">
         <h3 style="font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 4px;">🏆 শীর্ষ রেফারকারী র‍্যাংকিং</h3>
-        <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 12px;">নিওন প্রোফাইল ও VIP ব্যাজসহ শীর্ষ রেফারকারী তালিকা</p>
+        <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 12px;">সবার উপরে আপনার অবস্থান ও শীর্ষ রেফারকারী তালিকা</p>
+        <!-- সবার উপরে ইউজারের নিজের রেফার র‍্যাংক -->
+        <div id="myReferRankBox"></div>
         <div id="referLeaderboardList">
           <p style="color: var(--text-sub); font-size: 12px; padding: 10px;">লোড হচ্ছে... ⏳</p>
         </div>
       </div>
     </div>
 
-    <!-- প্রোফাইল পেজ (বড় ঘূর্ণায়মান নিওন রিং + কালারফুল র‍্যাংক ব্যাজ) -->
+    <!-- ==================== প্রোফাইল পেজ ==================== -->
     <div id="pageProfile" class="view-page">
+      <div style="text-align: center;"><span class="pill-section-header">👤 আমার VIP প্রোফাইল ও ওয়ালেট</span></div>
+
       <div class="stat-card animated-vip-card">
         <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:8px;">
-          <div id="profAvatarRing" class="neon-avatar-ring ring-bronze" style="width: 84px; height: 84px; padding: 3.5px; margin: 0 auto 8px auto;">
+          <div id="profAvatarRing" class="neon-avatar-ring ring-bronze" style="width: 82px; height: 82px; padding: 3.5px; margin: 0 auto 6px auto;">
             <div class="neon-avatar-inner">
               <img id="profAvatarImg" src="" alt="avatar" style="display: none;" onerror="handleAvatarError(this, 'profAvatarText')">
               <span class="neon-avatar-initial" id="profAvatarText" style="font-size: 28px;">U</span>
             </div>
           </div>
-          <button class="under-avatar-settings-btn" onclick="openSettingsModal()" style="font-size: 10px; padding: 4px 10px;">⚙️ অ্যাপ সেটিংস ও থিম</button>
         </div>
         <h2 id="profName" style="font-size:17px; font-weight: 800; color: #fff;">VIP User</h2>
         <p id="profTag" style="font-size:12px; color:var(--text-sub); margin-bottom:6px;">@user</p>
         <button class="copy-uid-btn" onclick="copyUserId(user.id)" style="margin-bottom: 9px;">🆔 আমার আইডি কপি করুন 📋</button><br>
         <span class="rank-badge-pill rank-bronze" id="profRank" style="padding: 5px 14px; font-size: 11px;">⭐ BRONZE VIP</span>
         
-        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; border-top:1px solid rgba(255,255,255,0.1); padding-top:14px; margin-top:14px;">
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; border-top:1px dashed var(--dashed-border); padding-top:14px; margin-top:14px;">
           <div>
             <div style="font-size:16px; font-weight:900; color:var(--gold);" id="profCoins">0</div>
             <div style="font-size:9.5px; color:var(--text-sub); text-transform: uppercase; font-weight: 800;">কয়েন</div>
@@ -1359,16 +1534,17 @@
         </div>
       </div>
 
-      <div class="stat-card" style="text-align: left; padding: 16px; border-color: rgba(251, 191, 36, 0.5);">
+      <!-- ৫,০০০ কয়েনে ৭-দিনের Royal VIP Pass -->
+      <div class="stat-card" style="text-align: left; padding: 16px; border-color: var(--dashed-border-gold);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
           <h3 style="font-size: 14.5px; font-weight: 900; color: var(--gold);">👑 ৭-দিনের Royal VIP Pass</h3>
           <span class="badge-rev" id="vipPassStatusBadge">নিষ্ক্রিয়</span>
         </div>
         <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 6px;">
-          এই পাস চালু থাকলে ৭ দিন পর্যন্ত সব প্রিমিয়াম ফাইলে পাবেন <b>৩০% কয়েন ডিসকাউন্ট</b> এবং ফাইল ডাউনলোডের সময় <b>কোনো বিজ্ঞাপন বা কাউন্টডাউন ছাড়াই</b> ইনস্ট্যান্ট ইনবক্স ডেলিভারি!
+          <b>৫,০০০ কয়েন</b> দিয়ে এই পাস চালু করলে ৭ দিন পর্যন্ত সব প্রিমিয়াম ফাইলে পাবেন <b>৩০% কয়েন ডিসকাউন্ট</b> এবং ফাইল ডাউনলোডের সময় <b>কোনো বিজ্ঞাপন বা কাউন্টডাউন ছাড়াই</b> ইনস্ট্যান্ট ইনবক্স ডেলিভারি!
         </p>
         <div style="font-size: 11px; color: #4ade80; font-weight: 900; margin-bottom: 10px; font-family: monospace;" id="vipPassExpiryTimerTxt"></div>
-        <button class="daily-btn" id="btnBuyVipPass" onclick="activateRoyalVipPass()" style="width: 100%;">👑 ৭ দিনের ভিআইপি পাস নিন (২৫০ কয়েন)</button>
+        <button class="daily-btn" id="btnBuyVipPass" onclick="activateRoyalVipPass()" style="width: 100%;">👑 ৭ দিনের ভিআইপি পাস নিন (৫,০০০ কয়েন)</button>
       </div>
 
       <div class="stat-card animated-vip-card" style="text-align: left; padding: 16px;">
@@ -1378,7 +1554,7 @@
         </div>
         <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 8px;">কয়েন ব্যাংকে জমা রাখলে ৩ দিন (৭২ ঘণ্টা) পর আসল কয়েনের সাথে নিশ্চিত <b>+২০% বোনাস লাভসহ</b> উত্তোলন করতে পারবেন!</p>
         
-        <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 12px; padding: 10px; margin-bottom: 10px;">
+        <div style="background: rgba(0,0,0,0.4); border: 1px dashed rgba(34, 197, 94, 0.38); border-radius: 12px; padding: 10px; margin-bottom: 10px;">
           <div style="display:flex; justify-content:space-between; font-size: 11.5px; font-weight: 800; margin-bottom: 4px;">
             <span style="color: var(--text-sub);">💰 ৩ দিন পর মোট প্রাপ্য:</span>
             <span style="color: var(--gold);" id="bankExpectedPayoutTxt">0 🪙 (+0 লাভ)</span>
@@ -1403,7 +1579,7 @@
           <input type="text" id="profPromoInput" class="mini-input" placeholder="গিফট বা প্রোমো কোড..." style="margin-bottom: 0; text-transform: uppercase;">
           <button class="daily-btn" onclick="redeemPromoInApp('profPromoInput')" style="white-space: nowrap; padding: 0 16px;">ক্লেইম 🎁</button>
         </div>
-        <button class="daily-btn" onclick="openPinVaultModal()" style="width: 100%; background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(192, 132, 252, 0.45);">🔐 সিক্রেট ভিআইপি পিন ভল্ট খুলুন</button>
+        <button class="daily-btn" onclick="openPinVaultModal()" style="width: 100%; background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px dashed rgba(192, 132, 252, 0.5);">🔐 সিক্রেট ভিআইপি পিন ভল্ট খুলুন</button>
       </div>
 
       <div class="stat-card" style="text-align: left; padding: 16px;">
@@ -1429,21 +1605,22 @@
         </div>
       </div>
 
-      <button class="action-btn" style="background:rgba(255,255,255,0.06); color:#38bdf8; border:1px solid rgba(255,255,255,0.2);" onclick="openSupport()">💬 হেল্পলাইন ও সাপোর্ট গ্রুপ</button>
+      <button class="action-btn" style="background:rgba(56, 189, 248, 0.14); color:#38bdf8; border:1.5px dashed var(--dashed-border);" onclick="openSupport()">💬 হেল্পলাইন ও সাপোর্ট গ্রুপ</button>
     </div>
 
-    <!-- অ্যাডমিন পেজ -->
+    <!-- ==================== অ্যাডমিন পেজ ==================== -->
     <div id="pageAdmin" class="view-page">
+      <div style="text-align: center;"><span class="pill-section-header pill-header-gold">👑 অ্যাডমিন মাস্টার কন্ট্রোল</span></div>
       <div class="stat-card animated-vip-card">
         <span style="font-size: 32px;">👑</span>
         <h2 style="font-size: 17px; margin-top: 5px; font-weight: 800; color: var(--gold);">অ্যাডমিন মাস্টার কন্ট্রোল ও রিপোর্ট</h2>
         
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;">
-          <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.15);">
+          <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 16px; border: 1px dashed var(--dashed-border);">
             <div style="font-size: 9.5px; color: var(--text-sub); text-transform: uppercase; font-weight: 800;">মোট ডাউনলোড</div>
             <div style="font-size: 20px; font-weight: 900; color: #4ade80; margin-top: 3px;" id="adminTotalSales">0 টি</div>
           </div>
-          <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.15);">
+          <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 16px; border: 1px dashed var(--dashed-border-gold);">
             <div style="font-size: 9.5px; color: var(--text-sub); text-transform: uppercase; font-weight: 800;">মোট ব্যয়িত কয়েন</div>
             <div style="font-size: 20px; font-weight: 900; color: var(--gold); margin-top: 3px;" id="adminTotalCoinsSpent">0 🪙</div>
           </div>
@@ -1577,16 +1754,34 @@
     </div>
   </div>
 
-  <!-- বটম নেভিগেশন বার -->
+  <!-- সার্কুলার ড্যাশড বটম নেভিগেশন বার (Bot Market BD স্টাইল) -->
   <div class="bottom-nav" id="bottomNavBar">
-    <button class="nav-item active" onclick="switchNav('pageHome', this)"><span class="nav-icon">💎</span><span id="navTxtHome">রিসোর্স</span></button>
-    <button class="nav-item" onclick="switchNav('pageAds', this)"><span class="nav-icon">📺</span><span id="navTxtTask">টাস্ক</span></button>
-    <button class="nav-item" onclick="switchNav('pageLeaderboard', this)"><span class="nav-icon">🏆</span><span id="navTxtRank">র‍্যাংক</span></button>
-    <button class="nav-item" onclick="switchNav('pageRefer', this)"><span class="nav-icon">👥</span><span id="navTxtRef">রেফার</span></button>
-    <button class="nav-item" onclick="switchNav('pageProfile', this)"><span class="nav-icon">👤</span><span id="navTxtProf">প্রোফাইল</span></button>
-    <button class="nav-item" id="adminNavBtn" style="display: none;" onclick="switchNav('pageAdmin', this)"><span class="nav-icon">👑</span><span id="navTxtAdm">অ্যাডমিন</span></button>
+    <button class="nav-item active" onclick="switchNav('pageHome', this)">
+      <span class="nav-icon-ring">💎</span>
+      <span id="navTxtHome">রিসোর্স</span>
+    </button>
+    <button class="nav-item" onclick="switchNav('pageAds', this)">
+      <span class="nav-icon-ring">📺</span>
+      <span id="navTxtTask">টাস্ক</span>
+    </button>
+    <button class="nav-item" onclick="switchNav('pageLeaderboard', this)">
+      <span class="nav-icon-ring">🏆</span>
+      <span id="navTxtRank">র‍্যাংক</span>
+    </button>
+    <button class="nav-item" onclick="switchNav('pageRefer', this)">
+      <span class="nav-icon-ring">👥</span>
+      <span id="navTxtRef">রেফার</span>
+    </button>
+    <button class="nav-item" onclick="switchNav('pageProfile', this)">
+      <span class="nav-icon-ring">👤</span>
+      <span id="navTxtProf">প্রোফাইল</span>
+    </button>
+    <button class="nav-item" id="adminNavBtn" style="display: none;" onclick="switchNav('pageAdmin', this)">
+      <span class="nav-icon-ring">👑</span>
+      <span id="navTxtAdm">অ্যাডমিন</span>
+    </button>
   </div>
-<!-- ==================== পার্ট ১ শেষ (এর নিচেই পার্ট ২ বসবে) ==================== -->
+<!-- ==================== পার্ট ২ শেষ (এর ঠিক নিচেই পার্ট ৩ বসবে) ==================== -->
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
@@ -1610,6 +1805,21 @@
     };
 
     let isSplashFinished = false;
+
+    // ─── স্লাইড-ইন সাইড মেনু ও কুইক থিম টগল ───
+    function openSideDrawer() {
+      triggerHaptic();
+      document.getElementById('drawerBackdrop')?.classList.add('active');
+      document.getElementById('sideDrawer')?.classList.add('active');
+    }
+    function closeSideDrawer() {
+      document.getElementById('drawerBackdrop')?.classList.remove('active');
+      document.getElementById('sideDrawer')?.classList.remove('active');
+    }
+    function toggleQuickLightDark() {
+      const nextMode = appSettings.theme === 'light' ? 'dark' : 'light';
+      setAppTheme(nextMode, true);
+    }
 
     // ─── আল্ট্রা-ফাস্ট ফটো কম্প্রেশন ইঞ্জিন (রবি সিম/স্লো নেট অটো-ফলব্যাক সহ) ───
     let proxyFailCount = 0;
@@ -1644,18 +1854,19 @@
       onThumbImgLoad(imgEl);
     }
 
-    // ─── সবার প্রোফাইলের জন্য কালারফুল র‍্যাংক ব্যাজ + ঘূর্ণায়মান নিওন রিং ইঞ্জিন ───
+    // ─── কালারফুল র‍্যাংক ব্যাজ + ঘূর্ণায়মান নিওন রিং (৫,০০০ কয়েন বা পাসে Royal VIP) ───
     function getVipRankInfo(coins, claimedCount = 0, vipPassUntil = 0) {
       const passOn = (Number(vipPassUntil) || 0) > Date.now();
-      const totalScore = Math.max(Number(coins) || 0, (Number(claimedCount) || 0) * 20);
-      if (passOn) return { label: "👑 ROYAL VIP", badgeClass: "rank-royal", ringClass: "ring-royal" };
-      if (totalScore >= 200) return { label: "💎 DIAMOND VIP", badgeClass: "rank-diamond", ringClass: "ring-diamond" };
-      if (totalScore >= 100) return { label: "🥇 GOLD VIP", badgeClass: "rank-gold", ringClass: "ring-gold" };
-      if (totalScore >= 50) return { label: "🥈 SILVER VIP", badgeClass: "rank-silver", ringClass: "ring-silver" };
+      const numCoins = Number(coins) || 0;
+      const totalScore = Math.max(numCoins, (Number(claimedCount) || 0) * 20);
+      if (passOn || numCoins >= 5000) return { label: "👑 ROYAL VIP", badgeClass: "rank-royal", ringClass: "ring-royal" };
+      if (totalScore >= 1000) return { label: "💎 DIAMOND VIP", badgeClass: "rank-diamond", ringClass: "ring-diamond" };
+      if (totalScore >= 300) return { label: "🥇 GOLD VIP", badgeClass: "rank-gold", ringClass: "ring-gold" };
+      if (totalScore >= 100) return { label: "🥈 SILVER VIP", badgeClass: "rank-silver", ringClass: "ring-silver" };
       return { label: "⭐ BRONZE VIP", badgeClass: "rank-bronze", ringClass: "ring-bronze" };
     }
 
-    function buildNeonAvatarHtml(photoUrl, username, firstName, rankInfo, sizePx = 42) {
+    function buildNeonAvatarHtml(photoUrl, username, firstName, rankInfo, sizePx = 42, isAnimated = true) {
       const initial = (firstName && String(firstName).trim()) ? String(firstName).trim()[0].toUpperCase() : 'U';
       let rawPhoto = '';
       if (photoUrl && String(photoUrl).startsWith('http')) {
@@ -1666,9 +1877,10 @@
       }
       const compressedPhoto = rawPhoto ? getCompressedImgUrl(rawPhoto, 120, 60) : '';
       const fontSize = Math.max(13, Math.round(sizePx * 0.36));
+      const staticCls = isAnimated ? '' : 'static-ring';
 
       return `
-        <div class="neon-avatar-ring ${rankInfo.ringClass}" style="width:${sizePx}px; height:${sizePx}px;">
+        <div class="neon-avatar-ring ${rankInfo.ringClass} ${staticCls}" style="width:${sizePx}px; height:${sizePx}px;">
           <div class="neon-avatar-inner">
             ${compressedPhoto
               ? `<img src="${compressedPhoto}" alt="u" loading="lazy" decoding="async" onerror="if(this.dataset.fb!=='1' && '${rawPhoto}' && this.src!=='${rawPhoto}'){this.dataset.fb='1'; this.src='${rawPhoto}'; return;} this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="neon-avatar-initial" style="display:none; font-size:${fontSize}px;">${initial}</span>`
@@ -1745,7 +1957,7 @@
       }
     }
 
-    // ফাস্ট ইন্ট্রো স্প্ল্যাশ স্ক্রিন (রবি সিম বা স্লো নেটে কখনো আটকাবে না)
+    // ফাস্ট ইন্ট্রো স্প্ল্যাশ স্ক্রিন
     (function runIntroSplash() {
       const bar = document.getElementById('splashBarFill');
       const splash = document.getElementById('introSplash');
@@ -1789,6 +2001,9 @@
       document.body.classList.remove('light-mode', 'amoled-mode');
       if (mode === 'light') document.body.classList.add('light-mode');
       else if (mode === 'amoled') document.body.classList.add('amoled-mode');
+
+      const qBtn = document.getElementById('quickThemeBtn');
+      if (qBtn) qBtn.innerText = mode === 'light' ? '☀️' : '🌙';
 
       document.getElementById('themeBtnDark')?.classList.toggle('active', mode === 'dark');
       document.getElementById('themeBtnLight')?.classList.toggle('active', mode === 'light');
@@ -1856,8 +2071,6 @@
       document.getElementById('langBtnEn')?.classList.toggle('active', lang === 'en');
 
       const isEn = lang === 'en';
-      const setBtn = document.getElementById('btnUnderAvatarSet');
-      if (setBtn) setBtn.innerText = isEn ? "⚙️ Settings" : "⚙️ সেটিংস";
       document.getElementById('txtMainGuide').innerText = isEn ? "User Guide & Video" : "ব্যবহারের গাইড ও ভিডিও";
       document.getElementById('lblStatMembers').innerText = isEn ? "👥 Members" : "👥 মেম্বার";
       document.getElementById('lblStatViews').innerText = isEn ? "📺 Views" : "📺 ভিউজ";
@@ -1908,13 +2121,26 @@
       if (appSettings.lang === 'en') setAppLanguage('en', false);
     }
 
-    // ─── মাস্টার লাইভ কাউন্টডাউন টাইমার ───
+    // ─── সিঙ্গেল মাস্টার লাইভ টাইমার (ঘড়ি + সব কাউন্টডাউন একসাথে, সুপার লাইটওয়েট) ───
     function startLiveActivityTicker() {
       const pad = n => String(Math.max(0, Math.floor(n))).padStart(2, '0');
+      const daysEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-      setInterval(() => {
+      function tickAllTimers() {
         const now = new Date();
         const nowMs = Date.now();
+
+        // ০. হোমপেজের লাইভ ডিজিটাল ঘড়ি ও তারিখ
+        const cDateEl = document.getElementById('liveClockDate');
+        const cTimeEl = document.getElementById('liveClockTime');
+        if (cDateEl && cTimeEl) {
+          cDateEl.innerText = `📅 ${daysEn[now.getDay()]}, ${pad(now.getDate())} ${monthsEn[now.getMonth()]} ${now.getFullYear()}`;
+          let hr = now.getHours();
+          const ampm = hr >= 12 ? 'PM' : 'AM';
+          hr = hr % 12 || 12;
+          cTimeEl.innerText = `${pad(hr)}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${ampm}`;
+        }
 
         // ১. দৈনিক ফ্রি রিওয়ার্ড কাউন্টডাউন
         const dailyTimerEl = document.getElementById('dailyNextTimerTxt');
@@ -1998,7 +2224,91 @@
             passTimerEl.innerText = '';
           }
         }
-      }, 1000);
+
+        // ৫. লাকি স্পিন কাউন্টডাউন
+        const spinBtn = document.getElementById('btnSpin');
+        if (spinBtn && !isWheelSpinningNow) {
+          const lastSpinTs = Number(userData.last_spin_time) || 0;
+          const rem = SPIN_COOLDOWN_MS - (nowMs - lastSpinTs);
+          if (rem <= 0) {
+            spinBtn.disabled = false;
+            spinBtn.innerText = appSettings.lang === 'en' ? "🎯 Spin Now" : "🎯 স্পিন করুন";
+          } else {
+            spinBtn.disabled = true;
+            spinBtn.innerText = `⏳ ${pad(rem / 3600000)}:${pad((rem % 3600000) / 60000)}:${pad((rem % 60000) / 1000)} পর স্পিন`;
+          }
+        }
+      }
+
+      tickAllTimers();
+      setInterval(tickAllTimers, 1000);
+    }
+
+    // ─── ইনস্ট্যান্ট QR কোড জেনারেটর ───
+    function generateDesignerQrCode() {
+      triggerHaptic('success');
+      const txt = (document.getElementById('qrInputText')?.value || '').trim();
+      if (!txt) { showToast("QR কোড বানাতে কোনো লিংক বা টেক্সট লিখুন!", "⚠️"); return; }
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(txt)}`;
+      const img = document.getElementById('qrGeneratedImg');
+      const wrap = document.getElementById('qrPreviewWrap');
+      const dlLink = document.getElementById('qrDownloadLink');
+      if (img) img.src = qrUrl;
+      if (dlLink) dlLink.href = qrUrl;
+      if (wrap) wrap.style.display = 'block';
+      showToast("📱 QR কোড সফলভাবে তৈরি হয়েছে!", "✅");
+    }
+
+    // ─── স্টেপ-বাই-স্টেপ ডেইলি অ্যাড মিশন (1 - 2 - 3 - 4) ───
+    function updateAdMissionUI() {
+      const today = getTodayKey();
+      const viewedToday = userData.daily_ads?.[today] || 0;
+      const claimedToday = (userData.ad_missions_claimed && userData.ad_missions_claimed[today]) || {};
+      const steps = [
+        { id: 1, req: 5 },
+        { id: 2, req: 10 },
+        { id: 3, req: 15 },
+        { id: 4, req: 25 }
+      ];
+      steps.forEach(st => {
+        const box = document.getElementById(`adMissionBox${st.id}`);
+        if (!box) return;
+        box.classList.remove('ready', 'done');
+        if (claimedToday[`step_${st.id}`]) {
+          box.classList.add('done');
+        } else if (viewedToday >= st.req) {
+          box.classList.add('ready');
+        }
+      });
+    }
+
+    async function claimAdMissionStep(reqAds, bonusCoins, stepId) {
+      triggerHaptic();
+      const today = getTodayKey();
+      const viewedToday = userData.daily_ads?.[today] || 0;
+      if (!userData.ad_missions_claimed) userData.ad_missions_claimed = {};
+      if (!userData.ad_missions_claimed[today]) userData.ad_missions_claimed[today] = {};
+
+      if (userData.ad_missions_claimed[today][`step_${stepId}`]) {
+        showToast("আপনি আজকের এই মিশন বোনাস ইতিমধ্যে নিয়েছেন!", "✅");
+        return;
+      }
+      if (viewedToday < reqAds) {
+        showToast(`এই বোনাস পেতে আজ আরও ${reqAds - viewedToday}টি বিজ্ঞাপন দেখুন!`, "🎯");
+        return;
+      }
+
+      userData.ad_missions_claimed[today][`step_${stepId}`] = true;
+      userData.coins = (userData.coins || 0) + bonusCoins;
+      updateUI();
+      playUiSound('win');
+      fireConfetti();
+      showToast(`🏆 মিশন ${stepId} সম্পন্ন! +${bonusCoins} বোনাস কয়েন যোগ হয়েছে!`, "🎉");
+
+      if (user.id) {
+        await safeFetch(`${DB_BASE}/users/${user.id}/coins.json`, { method: 'PUT', body: JSON.stringify(userData.coins) });
+        await safeFetch(`${DB_BASE}/users/${user.id}/ad_missions_claimed/${today}/step_${stepId}.json`, { method: 'PUT', body: JSON.stringify(true) });
+      }
     }
 
     // ─── আপগ্রেডেড সুপার AI স্টুডিও ইঞ্জিন ───
@@ -2338,7 +2648,7 @@
 
     const user = getTelegramUser();
     let userData = {
-      coins: 20, refers: 0, daily_ads: {}, last_checkin: "", last_checkin_ts: 0,
+      coins: 20, refers: 0, daily_ads: {}, ad_missions_claimed: {}, last_checkin: "", last_checkin_ts: 0,
       streak_days: 1, last_spin: "", last_spin_time: 0, last_scratch: "", last_quiz: "",
       last_quiz_attempt: "", last_mystery: 0, bank_coins: 0, bank_time: 0, vip_pass_until: 0,
       lottery_tickets: 0, milestones_claimed: {}, last_ad_time: 0, joined_channel: false,
@@ -2347,13 +2657,13 @@
     let allResources = {};
     let currentCategory = 'plp';
     let currentSortOrder = 'new';
-    let visibleItemsLimit = 12;
+    let currentPageNum = 1;
+    const ITEMS_PER_PAGE = 10;
     let currentWheelRotation = 0;
     let isWheelSpinningNow = false;
     let scratchCardScratched = false;
     let searchTimeout = null;
     let activeNoticeLink = "";
-    let spinCountdownInterval = null;
     let savedFavorites = {};
     let userRatings = {};
     try { savedFavorites = JSON.parse(localStorage.getItem('vip_saved_favs') || '{}'); } catch(e) {}
@@ -2466,17 +2776,18 @@
       return (Number(userData.vip_pass_until) || 0) > Date.now();
     }
 
+    // ─── ৫,০০০ কয়েনে ৭-দিনের Royal VIP Pass ───
     async function activateRoyalVipPass() {
       triggerHaptic();
       if (isVipPassActive()) { showToast("আপনার ৭-দিনের Royal VIP Pass ইতিমধ্যে চালু আছে!", "👑"); return; }
-      const passCost = 250;
-      if ((userData.coins || 0) < passCost) { showToast(`Royal VIP Pass নিতে ${passCost} কয়েন প্রয়োজন!`, "⚠️"); return; }
-      if (!confirm("আপনি কি ২৫০ কয়েন দিয়ে ৭-দিনের জন্য Royal VIP Pass চালু করতে চান?")) return;
+      const passCost = 5000;
+      if ((userData.coins || 0) < passCost) { showToast(`Royal VIP Pass নিতে ৫,০০০ কয়েন প্রয়োজন!`, "⚠️"); return; }
+      if (!confirm("আপনি কি ৫,০০০ কয়েন দিয়ে ৭-দিনের জন্য Royal VIP Pass চালু করতে চান?")) return;
 
       userData.coins -= passCost;
       userData.vip_pass_until = Date.now() + (7 * 24 * 60 * 60 * 1000);
       updateUI();
-      renderResources(document.getElementById('searchInput').value.toLowerCase(), true);
+      renderResources(document.getElementById('searchInput').value.toLowerCase(), false);
       if (user.id) {
         await safeFetch(`${DB_BASE}/users/${user.id}/coins.json`, { method: 'PUT', body: JSON.stringify(userData.coins) });
         await safeFetch(`${DB_BASE}/users/${user.id}/vip_pass_until.json`, { method: 'PUT', body: JSON.stringify(userData.vip_pass_until) });
@@ -2597,7 +2908,7 @@
       document.getElementById('claimSuccessModal').classList.add('active');
     }
 
-    // ডিজাইন ব্যাটল (কম্প্রেসড ছবি + ঘূর্ণায়মান নিওন প্রোফাইল)
+    // ডিজাইন ব্যাটল
     async function loadDesignBattleEntries() {
       const box = document.getElementById('designBattleListContainer');
       if (!box) return;
@@ -2615,7 +2926,7 @@
           const rInfo = getVipRankInfo(item.votes * 20, 0, 0);
           const imgHtml = compImg
             ? `<img src="${compImg}" alt="design" loading="lazy" onclick="openMediaPreview('${item.image}', false)" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1'; this.src='${item.image}';}" style="width:46px; height:46px; border-radius:10px; object-fit:cover; cursor:pointer; border:1.5px solid var(--accent); flex-shrink:0;">`
-            : buildNeonAvatarHtml('', '', item.user_name || 'D', rInfo, 42);
+            : buildNeonAvatarHtml('', '', item.user_name || 'D', rInfo, 42, idx < 3);
           return `
             <div class="battle-entry-card">
               <div style="display:flex; align-items:center; gap:10px; min-width:0;">
@@ -2931,7 +3242,7 @@
       showToast(`💰 ব্যাংক থেকে মোট +${payout} কয়েন ওয়ালেটে যোগ হয়েছে!`, "🎉");
     }
 
-    // মনিট্যাগ অ্যাড ইঞ্জিন (রবি সিমে অ্যাড SDK দেরি করলে কখনো হ্যাং করবে না)
+    // মনিট্যাগ অ্যাড ইঞ্জিন
     async function incrementGlobalAndUserAdCount() {
       try {
         const adEl = document.getElementById('statAdsWatched');
@@ -3054,7 +3365,6 @@
         if (data) {
           userData = Object.assign(userData, data);
           updateUI();
-          checkSpinStatus();
         }
       }
       await loadGlobalStats();
@@ -3216,7 +3526,6 @@
       loadNextQuizQuestion();
       generateFancyText("Adom Ali");
 
-      // ক্যাশ থাকলে সাথে সাথেই কার্ড দেখিয়ে দেবে (রবি সিমেও ০ সেকেন্ডে ওপেন!)
       try {
         const cached = localStorage.getItem('cached_resources');
         if (cached) {
@@ -3277,7 +3586,6 @@
 
       updateUI();
       checkDailyStatus();
-      checkSpinStatus();
       checkChannelTaskStatus();
       initScratchCard();
     }
@@ -3362,7 +3670,6 @@
         profPassBadge.className = passActive ? 'badge-count' : 'badge-rev';
       }
 
-      // টপ বার ও প্রোফাইল পেজে ঘূর্ণায়মান নিওন রিং + কালারফুল র‍্যাংক ব্যাজ আপডেট
       const rInfo = getVipRankInfo(coins, userData.claimed_count, userData.vip_pass_until);
       const uBadgeEl = document.getElementById('uBadge');
       const pRankEl = document.getElementById('profRank');
@@ -3409,6 +3716,7 @@
       const today = getTodayKey();
       const viewed = userData.daily_ads?.[today] || 0;
       document.getElementById('adLimitDisplay').innerText = `${Math.max(0, AD_LIMIT - viewed)}/${AD_LIMIT}`;
+      updateAdMissionUI();
       renderUnlockedItems();
     }
 
@@ -3500,41 +3808,11 @@
       showToast(`দৈনিক স্ট্রিক বোনাস (${sDay}ম দিন) +${bonus} কয়েন যোগ হয়েছে!`, "🎉");
     }
 
-    function checkSpinStatus() {
-      const btn = document.getElementById('btnSpin');
-      if (!btn) return;
-      if (spinCountdownInterval) clearInterval(spinCountdownInterval);
-
-      const lastSpinTs = Number(userData.last_spin_time) || 0;
-      if (Date.now() - lastSpinTs >= SPIN_COOLDOWN_MS) {
-        btn.disabled = false;
-        btn.innerText = appSettings.lang === 'en' ? "🎯 Spin Now" : "🎯 স্পিন করুন";
-      } else {
-        btn.disabled = true;
-        const updateTimerText = () => {
-          const rem = SPIN_COOLDOWN_MS - (Date.now() - lastSpinTs);
-          if (rem <= 0) {
-            clearInterval(spinCountdownInterval);
-            btn.disabled = false;
-            btn.innerText = appSettings.lang === 'en' ? "🎯 Spin Now" : "🎯 স্পিন করুন";
-            return;
-          }
-          const hrs = Math.floor(rem / 3600000);
-          const mins = Math.floor((rem % 3600000) / 60000);
-          const secs = Math.floor((rem % 60000) / 1000);
-          const pad = n => String(n).padStart(2, '0');
-          btn.innerText = `⏳ ${pad(hrs)}:${pad(mins)}:${pad(secs)} পর স্পিন`;
-        };
-        updateTimerText();
-        spinCountdownInterval = setInterval(updateTimerText, 1000);
-      }
-    }
-
     async function playLuckySpin() {
       if (isWheelSpinningNow) return;
       triggerHaptic();
       const lastSpinTs = Number(userData.last_spin_time) || 0;
-      if (Date.now() - lastSpinTs < SPIN_COOLDOWN_MS) { checkSpinStatus(); return; }
+      if (Date.now() - lastSpinTs < SPIN_COOLDOWN_MS) return;
 
       isWheelSpinningNow = true;
       const btn = document.getElementById('btnSpin');
@@ -3581,7 +3859,6 @@
       userData.last_spin_time = spinDoneTime;
       userData.last_spin = getTodayKey();
       updateUI();
-      checkSpinStatus();
       fireConfetti();
 
       if (user.id) {
@@ -3755,15 +4032,16 @@
       }, 180);
     }
 
-    function loadMoreResources() {
+    function changeResourcePage(delta) {
       triggerHaptic();
-      visibleItemsLimit += 12;
+      currentPageNum = Math.max(1, currentPageNum + delta);
       renderResources(document.getElementById('searchInput').value.toLowerCase(), false);
+      document.getElementById('searchInput')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    // ─── আল্ট্রা-ফাস্ট কম্প্রেসড রিসোর্স রেন্ডারার (ব্যাচ লোডিং + WebP) ───
-    function renderResources(searchFilter = '', resetLimit = false) {
-      if (resetLimit) visibleItemsLimit = 12;
+    // ─── আল্ট্রা-ফাস্ট কম্প্রেসড রিসোর্স রেন্ডারার + পেজিনেশন (< Previous | 1 / N | Next >) ───
+    function renderResources(searchFilter = '', resetPage = false) {
+      if (resetPage) currentPageNum = 1;
       const container = document.getElementById('resourceGrid');
       const loadingEl = document.getElementById('loading');
       if (loadingEl) loadingEl.style.display = 'none';
@@ -3783,11 +4061,15 @@
         return;
       }
 
-      const displayKeys = keys.slice(0, visibleItemsLimit);
+      const totalPages = Math.max(1, Math.ceil(keys.length / ITEMS_PER_PAGE));
+      if (currentPageNum > totalPages) currentPageNum = totalPages;
+      const startIdx = (currentPageNum - 1) * ITEMS_PER_PAGE;
+      const displayKeys = keys.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
       const fragment = document.createDocumentFragment();
       const dlBtnText = appSettings.lang === 'en' ? "Download ⚡" : "ডাউনলোড করুন ⚡";
       const hasPass = isVipPassActive();
-      const isDiamondVip = (userData.coins || 0) >= 200 || (userData.claimed_count || 0) >= 10;
+      const isDiamondVip = (userData.coins || 0) >= 1000 || (userData.claimed_count || 0) >= 10;
 
       displayKeys.forEach(k => {
         const item = allResources[k];
@@ -3867,11 +4149,15 @@
         fragment.appendChild(card);
       });
 
-      if (keys.length > visibleItemsLimit) {
-        const moreDiv = document.createElement('div');
-        moreDiv.className = 'load-more-wrap';
-        moreDiv.innerHTML = `<button class="daily-btn" onclick="loadMoreResources()" style="width: 100%; max-width: 240px;">⬇️ আরও ফাইল দেখুন (${keys.length - visibleItemsLimit}টি বাকি)</button>`;
-        fragment.appendChild(moreDiv);
+      if (totalPages > 1) {
+        const pgBar = document.createElement('div');
+        pgBar.className = 'pagination-bar';
+        pgBar.innerHTML = `
+          <button class="page-nav-btn" ${currentPageNum <= 1 ? 'disabled' : ''} onclick="changeResourcePage(-1)">◀ Previous</button>
+          <span class="page-info-txt">${currentPageNum} / ${totalPages}</span>
+          <button class="page-nav-btn" ${currentPageNum >= totalPages ? 'disabled' : ''} onclick="changeResourcePage(1)">Next ▶</button>
+        `;
+        fragment.appendChild(pgBar);
       }
 
       container.appendChild(fragment);
@@ -4237,16 +4523,42 @@
       }
     }
 
-    // ─── লিডারবোর্ড ও রেফার র‍্যাংকিং (সবার প্রোফাইলে ঘূর্ণায়মান নিওন রিং + কালারফুল VIP ব্যাজ) ───
+    // ─── লিডারবোর্ড ও রেফার র‍্যাংকিং (সবার উপরে ইউজারের নিজের প্রোফাইল ও পজিশন নম্বর!) ───
     async function loadLeaderboard() {
       try {
         const users = (await safeFetch(`${DB_BASE}/users.json`)) || {};
         const entries = Object.entries(users).map(([uid, u]) => ({ uid, ...(u || {}) }));
-        const sorted = entries.sort((a, b) => (b.coins || 0) - (a.coins || 0)).slice(0, 15);
+        const allSorted = entries.sort((a, b) => (b.coins || 0) - (a.coins || 0));
+
+        // সবার উপরে নিজের প্রোফাইল ও র‍্যাংক নম্বর
+        const myBox = document.getElementById('myCoinRankBox');
+        if (myBox) {
+          const myIdx = user.id ? allSorted.findIndex(u => String(u.uid) === String(user.id)) : -1;
+          const myPosText = myIdx >= 0 ? `#${myIdx + 1}` : 'আনর‍্যাংকড';
+          const myRInfo = getVipRankInfo(userData.coins, userData.claimed_count, userData.vip_pass_until);
+          const myAvatar = buildNeonAvatarHtml(user.photo_url || userData.photo, user.username || userData.username, user.first_name || 'আপনি', myRInfo, 46, true);
+          myBox.innerHTML = `
+            <div class="my-rank-highlight-card">
+              <div style="font-size:10px; font-weight:900; color:var(--gold); text-transform:uppercase; margin-bottom:6px; text-align:left;">📍 র‍্যাংকিংয়ে আপনার বর্তমান অবস্থান</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div class="lb-user-left">
+                  <span class="lb-pos-num" style="font-size:15px;">${myPosText}</span>
+                  ${myAvatar}
+                  <div style="display:flex; flex-direction:column; gap:2px; text-align:left; min-width:0;">
+                    <span style="font-weight:900; color:#fff; font-size:13px;">${user.first_name || 'VIP Member'} (আপনি)</span>
+                    <span class="rank-badge-pill ${myRInfo.badgeClass}">${myRInfo.label}</span>
+                  </div>
+                </div>
+                <span style="color:var(--gold); font-weight:900; font-size:14px; white-space:nowrap;">🪙 ${userData.coins || 0}</span>
+              </div>
+            </div>`;
+        }
+
+        const topList = allSorted.slice(0, 15);
         let html = '';
-        sorted.forEach((u, idx) => {
+        topList.forEach((u, idx) => {
           const rInfo = getVipRankInfo(u.coins, u.claimed_count, u.vip_pass_until);
-          const avatarHtml = buildNeonAvatarHtml(u.photo, u.username, u.name || 'VIP', rInfo, 44);
+          const avatarHtml = buildNeonAvatarHtml(u.photo, u.username, u.name || 'VIP', rInfo, 44, idx < 3);
           html += `
             <div class="lb-user-card">
               <div class="lb-user-left">
@@ -4268,23 +4580,46 @@
 
     async function loadReferLeaderboard() {
       const container = document.getElementById('referLeaderboardList');
+      const myRefBox = document.getElementById('myReferRankBox');
       if (!container) return;
       try {
         const users = (await safeFetch(`${DB_BASE}/users.json`)) || {};
-        const entries = Object.entries(users)
+        const allSorted = Object.entries(users)
           .map(([uid, u]) => ({ uid, ...(u || {}) }))
-          .filter(u => (u.refers || 0) > 0)
-          .sort((a, b) => (b.refers || 0) - (a.refers || 0))
-          .slice(0, 20);
+          .sort((a, b) => (b.refers || 0) - (a.refers || 0));
 
-        if (entries.length === 0) {
+        // সবার উপরে নিজের রেফার প্রোফাইল ও পজিশন নম্বর
+        if (myRefBox) {
+          const myIdx = user.id ? allSorted.findIndex(u => String(u.uid) === String(user.id)) : -1;
+          const myPosText = myIdx >= 0 ? `#${myIdx + 1}` : 'আনর‍্যাংকড';
+          const myRInfo = getVipRankInfo(userData.coins, userData.claimed_count, userData.vip_pass_until);
+          const myAvatar = buildNeonAvatarHtml(user.photo_url || userData.photo, user.username || userData.username, user.first_name || 'আপনি', myRInfo, 44, true);
+          myRefBox.innerHTML = `
+            <div class="my-rank-highlight-card">
+              <div style="font-size:10px; font-weight:900; color:var(--accent); text-transform:uppercase; margin-bottom:6px; text-align:left;">📍 রেফার র‍্যাংকিংয়ে আপনার অবস্থান</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div class="lb-user-left">
+                  <span class="lb-pos-num" style="font-size:15px;">${myPosText}</span>
+                  ${myAvatar}
+                  <div style="display:flex; flex-direction:column; gap:2px; text-align:left; min-width:0;">
+                    <span style="font-weight:900; color:#fff; font-size:12.5px;">${user.first_name || 'VIP Member'} (আপনি)</span>
+                    <span class="rank-badge-pill ${myRInfo.badgeClass}">${myRInfo.label}</span>
+                  </div>
+                </div>
+                <span style="color:#38bdf8; font-weight:900; font-size:12.5px; white-space:nowrap;">👥 ${userData.refers || 0} জন</span>
+              </div>
+            </div>`;
+        }
+
+        const topEntries = allSorted.filter(u => (u.refers || 0) > 0).slice(0, 20);
+        if (topEntries.length === 0) {
           container.innerHTML = '<p style="color:var(--text-sub); font-size:11.5px; padding:10px;">এখনও কেউ রেফার করেনি। প্রথম রেফার করে টপে থাকুন!</p>';
           return;
         }
 
-        container.innerHTML = entries.map((u, idx) => {
+        container.innerHTML = topEntries.map((u, idx) => {
           const rInfo = getVipRankInfo(u.coins, u.claimed_count, u.vip_pass_until);
-          const avatarHtml = buildNeonAvatarHtml(u.photo, u.username, u.name || 'VIP', rInfo, 42);
+          const avatarHtml = buildNeonAvatarHtml(u.photo, u.username, u.name || 'VIP', rInfo, 42, idx < 3);
           return `
             <div class="lb-user-card">
               <div class="lb-user-left">
@@ -4378,7 +4713,7 @@
 
     // অ্যাপ ইনিশিয়ালাইজেশন
     initApp();
-    switchNav('pageHome', document.querySelector('.bottom-nav .nav-item'));
+    switchNav('pageHome', document.querySelectorAll('.bottom-nav .nav-item')[0]);
     startRealtimeDatabaseTicker();
   </script>
 </body>
