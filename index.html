@@ -974,6 +974,86 @@
     </div>
   </div>
 <!-- ==================== পার্ট ১ শেষ (এর ঠিক নিচেই পার্ট ২ বসবে) ==================== -->
+  <!-- পার্ট ২ অতিরিক্ত স্টাইল (ব্যাক বাটন ও প্রোগ্রেসিভ রেফার সিস্টেম) -->
+  <style>
+    .in-app-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .in-app-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1.5px dashed var(--dashed-border);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .in-app-back-btn:active { transform: scale(0.93); background: rgba(56, 189, 248, 0.26); }
+    .modal-top-back-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .refer-prog-banner {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(56, 189, 248, 0.14));
+      border: 1.5px dashed rgba(34, 197, 94, 0.55);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 10px 0 8px 0;
+      text-align: center;
+    }
+    .refer-prog-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 8px;
+      padding-bottom: 2px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .refer-prog-pill {
+      padding: 4px 8px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(251, 191, 36, 0.4);
+      color: var(--text-sub);
+    }
+    .refer-prog-pill.next-tier {
+      border-style: solid;
+      background: rgba(251, 191, 36, 0.22);
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+    }
+    .refer-prog-pill.done-tier {
+      border-style: solid;
+      background: rgba(34, 197, 94, 0.18);
+      border-color: #22c55e;
+      color: #4ade80;
+    }
+  </style>
+
   <!-- মূল কন্টেইনার -->
   <div class="container">
 
@@ -1065,7 +1145,10 @@
 
       <!-- কম্বো প্যাক বা বান্ডেল অফার সেকশন -->
       <div id="comboBundleSection" style="display: none;">
-        <div style="text-align: center;"><span class="pill-section-header pill-header-gold">📦 প্রিমিয়াম কম্বো বান্ডেল প্যাক</span></div>
+        <div class="in-app-back-bar">
+          <button class="in-app-back-btn" onclick="handleGlobalBack()">⬅️ ব্যাক</button>
+          <span class="pill-section-header pill-header-gold" style="margin-bottom: 0;">📦 প্রিমিয়াম কম্বো বান্ডেল</span>
+        </div>
         <div class="bundle-pack-card animated-vip-card">
           <span class="bundle-discount-badge">🔥 ৩০% সাশ্রয়</span>
           <h3 style="font-size: 15px; font-weight: 900; color: var(--gold); margin-bottom: 4px;">📦 প্রিমিয়াম বাংলা ক্যালিগ্রাফি ও টাইপোগ্রাফি ফন্ট কম্বো প্যাক</h3>
@@ -1108,7 +1191,10 @@
 
       <!-- সাপ্তাহিক ডিজাইন ব্যাটল ও ভোটিং কন্টেস্ট -->
       <div id="designBattleSection" style="display: none;">
-        <div style="text-align: center;"><span class="pill-section-header">⚔️ সাপ্তাহিক ডিজাইন ব্যাটল ও ভোটিং</span></div>
+        <div class="in-app-back-bar">
+          <button class="in-app-back-btn" onclick="handleGlobalBack()">⬅️ ব্যাক</button>
+          <span class="pill-section-header" style="margin-bottom: 0;">⚔️ সাপ্তাহিক ডিজাইন ব্যাটল</span>
+        </div>
         <div class="stat-card animated-vip-card" style="text-align: left; padding: 15px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
             <h3 style="font-size: 14.5px; font-weight: 900; color: var(--gold);">⚔️ ডিজাইন কন্টেস্ট</h3>
@@ -1130,7 +1216,10 @@
 
       <!-- আপগ্রেডেড সুপার AI স্টুডিও, QR কোড জেনারেটর ও ডিজাইনার টুলকিট -->
       <div id="designerToolsSection" style="display: none;">
-        <div style="text-align: center;"><span class="pill-section-header">🤖 VIP AI স্টুডিও ও ডিজাইনার টুলস</span></div>
+        <div class="in-app-back-bar">
+          <button class="in-app-back-btn" onclick="handleGlobalBack()">⬅️ ব্যাক</button>
+          <span class="pill-section-header" style="margin-bottom: 0;">🤖 VIP AI স্টুডিও ও টুলস</span>
+        </div>
 
         <!-- ১. সুপার AI ইমেজ ও ডিজাইন প্রম্পট স্টুডিও -->
         <div class="stat-card animated-vip-card" style="text-align: left; padding: 15px;">
@@ -1268,7 +1357,10 @@
 
     <!-- ==================== টাস্ক ও আর্নিং পেজ ==================== -->
     <div id="pageAds" class="view-page">
-      <div style="text-align: center;"><span class="pill-section-header">🎯 টাস্ক, মিশন ও ফ্রি কয়েন</span></div>
+      <div class="in-app-back-bar">
+        <button class="in-app-back-btn" onclick="handleGlobalBack()">⬅️ ব্যাক</button>
+        <span class="pill-section-header" style="margin-bottom: 0;">🎯 টাস্ক, মিশন ও কয়েন</span>
+      </div>
 
       <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; margin-bottom: 14px;">
         <button class="guide-btn" id="btnMainGuide" onclick="openGuideModal()" style="margin-bottom: 0; padding: 11px 8px; font-size: 12px;">
@@ -1440,7 +1532,10 @@
 
     <!-- ==================== লিডারবোর্ড পেজ ==================== -->
     <div id="pageLeaderboard" class="view-page">
-      <div style="text-align: center;"><span class="pill-section-header pill-header-gold">🏆 শীর্ষ VIP কয়েন র‍্যাংকিং</span></div>
+      <div class="in-app-back-bar">
+        <button class="in-app-back-btn" onclick="handleGlobalBack()">⬅️ ব্যাক</button>
+        <span class="pill-section-header pill-header-gold" style="margin-bottom: 0;">🏆 শীর্ষ VIP কয়েন র‍্যাংকিং</span>
+      </div>
       <!-- সবার উপরে ইউজারের নিজের প্রোফাইল ও র‍্যাংক নম্বর -->
       <div id="myCoinRankBox"></div>
       <div id="leaderboardList">
@@ -1448,22 +1543,40 @@
       </div>
     </div>
 
-    <!-- ==================== রেফার পেজ ==================== -->
+    <!-- ==================== রেফার পেজ (প্রোগ্রেসিভ +৫ কয়েন সিস্টেম) ==================== -->
     <div id="pageRefer" class="view-page">
-      <div style="text-align: center;"><span class="pill-section-header pill-header-green">🤝 রেফার করে আনলিমিটেড আয়</span></div>
+      <div class="in-app-back-bar">
+        <button class="in-app-back-btn" onclick="handleGlobalBack()">⬅️ ব্যাক</button>
+        <span class="pill-section-header pill-header-green" style="margin-bottom: 0;">🤝 রেফার করে আনলিমিটেড আয়</span>
+      </div>
       <div class="stat-card animated-vip-card">
         <span style="font-size:32px;">🤝</span>
-        <h2 style="font-size:17px; font-weight: 800; margin: 6px 0; color: #fff;">বন্ধুকে রেফার করে আয়</h2>
-        <p style="font-size:12px; color:var(--text-sub); line-height: 1.4;">
-          ⚠️ <b>নিয়ম:</b> আপনার রেফারে জয়েন করা মেম্বার কমপক্ষে <b>১টি রিসোর্স ডাউনলোড করলে</b> পাবেন <b>৫০ কয়েন</b>।
+        <h2 style="font-size:17px; font-weight: 800; margin: 6px 0; color: #fff;">বন্ধুকে রেফার করে ক্রমবর্ধমান আয়!</h2>
+        <p style="font-size:12px; color:var(--text-sub); line-height: 1.45;">
+          🔥 <b>নতুন নিয়ম:</b> ১ম রেফারে পাবেন <b>৫০ কয়েন</b>, আর এরপর প্রতিটি নতুন রেফারে আগের চেয়ে <b>+৫ কয়েন বেশি</b> পাবেন! (২য়: ৫৫, ৩য়: ৬০, ৪র্থ: ৬৫...)<br>
+          <span style="font-size:11px; color:var(--text-dim);">⚠️ শর্ত: রেফারে জয়েন করা বন্ধু কমপক্ষে ১টি রিসোর্স ডাউনলোড করলেই কয়েন যোগ হবে।</span>
         </p>
+
+        <!-- ডায়নামিক পরবর্তী রেফার বোনাস ব্যানার -->
+        <div class="refer-prog-banner">
+          <div style="font-size: 11px; font-weight: 800; color: #86efac;">🎯 আপনার পরবর্তী রেফার পুরস্কার:</div>
+          <div style="font-size: 22px; font-weight: 900; color: var(--gold); margin-top: 2px;" id="nextReferRewardVal">+50 🪙 কয়েন</div>
+          <div class="refer-prog-strip" id="referProgStrip">
+            <span class="refer-prog-pill next-tier">১ম: +50🪙</span>
+            <span class="refer-prog-pill">২য়: +55🪙</span>
+            <span class="refer-prog-pill">৩য়: +60🪙</span>
+            <span class="refer-prog-pill">৪র্থ: +65🪙</span>
+            <span class="refer-prog-pill">৫ম: +70🪙</span>
+          </div>
+        </div>
+
         <div class="stat-number" id="referCount">0</div>
         <p style="font-size:10.5px; color:var(--text-dim); text-transform: uppercase; font-weight: 800;">সফল ভেরিফাইড রেফার</p>
       </div>
       <div class="refer-box" id="referLinkText">লোড হচ্ছে...</div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
         <button class="action-btn" onclick="copyReferLink()">📋 লিংক কপি করুন</button>
-        <button class="action-btn" onclick="shareReferralLink()" style="background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff;">🚀 শেয়ার (+৫০)</button>
+        <button class="action-btn" id="btnShareRefText" onclick="shareReferralLink()" style="background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff;">🚀 শেয়ার (+50🪙)</button>
       </div>
 
       <div class="stat-card" style="margin-top: 16px; padding: 16px; text-align: left;">
@@ -1495,7 +1608,10 @@
 
     <!-- ==================== প্রোফাইল পেজ ==================== -->
     <div id="pageProfile" class="view-page">
-      <div style="text-align: center;"><span class="pill-section-header">👤 আমার VIP প্রোফাইল ও ওয়ালেট</span></div>
+      <div class="in-app-back-bar">
+        <button class="in-app-back-btn" onclick="handleGlobalBack()">⬅️ ব্যাক</button>
+        <span class="pill-section-header" style="margin-bottom: 0;">👤 আমার VIP প্রোফাইল</span>
+      </div>
 
       <div class="stat-card animated-vip-card">
         <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:8px;">
@@ -1610,7 +1726,10 @@
 
     <!-- ==================== অ্যাডমিন পেজ ==================== -->
     <div id="pageAdmin" class="view-page">
-      <div style="text-align: center;"><span class="pill-section-header pill-header-gold">👑 অ্যাডমিন মাস্টার কন্ট্রোল</span></div>
+      <div class="in-app-back-bar">
+        <button class="in-app-back-btn" onclick="handleGlobalBack()">⬅️ ব্যাক</button>
+        <span class="pill-section-header pill-header-gold" style="margin-bottom: 0;">👑 অ্যাডমিন মাস্টার কন্ট্রোল</span>
+      </div>
       <div class="stat-card animated-vip-card">
         <span style="font-size: 32px;">👑</span>
         <h2 style="font-size: 17px; margin-top: 5px; font-weight: 800; color: var(--gold);">অ্যাডমিন মাস্টার কন্ট্রোল ও রিপোর্ট</h2>
@@ -1738,8 +1857,9 @@
 
   </div> <!-- মূল .container এখানে শেষ -->
 
-  <!-- মিডিয়া প্রিভিউ মোডাল -->
+  <!-- মিডিয়া প্রিভিউ মোডাল (ব্যাক বাটনসহ) -->
   <div class="preview-modal" id="mediaModal" onclick="closeMediaPreview()">
+    <button class="in-app-back-btn" style="position: absolute; top: 16px; left: 16px; z-index: 2600;" onclick="event.stopPropagation(); closeMediaPreview();">⬅️ ব্যাক</button>
     <span class="preview-close">&times;</span>
     <img id="modalImg" src="" alt="preview" style="display: none;" onclick="event.stopPropagation()">
     <div id="youtubeEmbedWrapper" style="display: none; width: 100%; max-width: 320px; aspect-ratio: 9/16; border-radius: 12px; overflow: hidden; background: #000; position: relative;" onclick="event.stopPropagation()">
@@ -1781,7 +1901,7 @@
       <span id="navTxtAdm">অ্যাডমিন</span>
     </button>
   </div>
-<!-- ==================== পার্ট ২ শেষ (এর ঠিক নিচেই পার্ট ৩ বসবে) ==================== -->
+<!-- ==================== আপডেটেড পার্ট ২ শেষ (এর ঠিক নিচেই আপডেটেড পার্ট ৩ বসবে) ==================== -->
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
@@ -1806,15 +1926,149 @@
 
     let isSplashFinished = false;
 
+    // ─── স্মার্ট গ্লোবাল ব্যাক নেভিগেশন ও টেলিগ্রাম ব্যাক বাটন ইঞ্জিন ───
+    let currentPageId = 'pageHome';
+    let navHistoryStack = [];
+
+    function getNavButtonByPageId(pageId) {
+      const navBtns = document.querySelectorAll('.bottom-nav .nav-item');
+      const map = {
+        pageHome: navBtns[0],
+        pageAds: navBtns[1],
+        pageLeaderboard: navBtns[2],
+        pageRefer: navBtns[3],
+        pageProfile: navBtns[4],
+        pageAdmin: navBtns[5]
+      };
+      return map[pageId] || navBtns[0];
+    }
+
+    function hasAnyActiveModalOrDrawer() {
+      if (document.getElementById('sideDrawer')?.classList.contains('active')) return true;
+      const modalIds = [
+        'mediaModal', 'settingsModal', 'guideModal', 'pinVaultModal',
+        'creatorUploadModal', 'customActionModal', 'eventPopupModal',
+        'levelupModal', 'claimSuccessModal'
+      ];
+      return modalIds.some(id => document.getElementById(id)?.classList.contains('active'));
+    }
+
+    function syncTelegramBackButton() {
+      if (!tg || !tg.BackButton) return;
+      const inSubSection = (currentPageId === 'pageHome' && (currentCategory === 'bundle' || currentCategory === 'battle' || currentCategory === 'tools'));
+      if (hasAnyActiveModalOrDrawer() || currentPageId !== 'pageHome' || inSubSection) {
+        tg.BackButton.show();
+      } else {
+        tg.BackButton.hide();
+      }
+    }
+
+    function handleGlobalBack() {
+      triggerHaptic();
+
+      // ১. কোনো মোডাল খোলা থাকলে আগে সেটি বন্ধ করবে
+      if (document.getElementById('mediaModal')?.classList.contains('active')) { closeMediaPreview(); return; }
+      if (document.getElementById('settingsModal')?.classList.contains('active')) { closeSettingsModal(); return; }
+      if (document.getElementById('guideModal')?.classList.contains('active')) { closeGuideModal(); return; }
+      if (document.getElementById('pinVaultModal')?.classList.contains('active')) { closePinVaultModal(); return; }
+      if (document.getElementById('creatorUploadModal')?.classList.contains('active')) { closeCreatorUploadModal(); return; }
+      if (document.getElementById('customActionModal')?.classList.contains('active')) { closeCustomActionModal(); return; }
+      if (document.getElementById('eventPopupModal')?.classList.contains('active')) { closeEventPopup(); return; }
+      if (document.getElementById('levelupModal')?.classList.contains('active')) { closeLevelupModal(); return; }
+      if (document.getElementById('claimSuccessModal')?.classList.contains('active')) { closeClaimModal(); return; }
+
+      // ২. সাইড মেনু খোলা থাকলে সেটি বন্ধ করবে
+      if (document.getElementById('sideDrawer')?.classList.contains('active')) { closeSideDrawer(); return; }
+
+      // ৩. হোমপেজের কোনো সাব-সেকশনে (বান্ডেল, ব্যাটল, AI টুলস) থাকলে মূল PLP লিস্টে ফিরে যাবে
+      if (currentPageId === 'pageHome' && (currentCategory === 'bundle' || currentCategory === 'battle' || currentCategory === 'tools')) {
+        switchCategory('plp', document.getElementById('tabBtn-plp'));
+        return;
+      }
+
+      // ৪. আগের পেজে ফিরে যাবে
+      if (navHistoryStack.length > 0) {
+        const prevPage = navHistoryStack.pop();
+        switchNav(prevPage, getNavButtonByPageId(prevPage), false);
+        return;
+      }
+
+      // ৫. অন্য কোনো পেজে থাকলে হোমে ফিরবে
+      if (currentPageId !== 'pageHome') {
+        switchNav('pageHome', getNavButtonByPageId('pageHome'), false);
+      }
+    }
+
+    // পার্ট ১-এর সব মোডালের ভেতর অটো "⬅️ ব্যাক" বাটন যুক্ত করা
+    function injectModalBackButtons() {
+      const modalCloseMap = [
+        { selector: '#settingsModal .settings-box', fn: closeSettingsModal },
+        { selector: '#guideModal .guide-box', fn: closeGuideModal },
+        { selector: '#pinVaultModal .pin-vault-box', fn: closePinVaultModal },
+        { selector: '#creatorUploadModal .custom-prompt-box', fn: closeCreatorUploadModal },
+        { selector: '#customActionModal .custom-prompt-box', fn: closeCustomActionModal },
+        { selector: '#eventPopupModal .event-popup-box', fn: closeEventPopup },
+        { selector: '#levelupModal .levelup-box', fn: closeLevelupModal },
+        { selector: '#claimSuccessModal .claim-success-box', fn: closeClaimModal }
+      ];
+      modalCloseMap.forEach(m => {
+        const box = document.querySelector(m.selector);
+        if (box && !box.querySelector('.modal-top-back-btn')) {
+          const btn = document.createElement('button');
+          btn.className = 'modal-top-back-btn';
+          btn.innerText = '⬅️ ব্যাক';
+          btn.onclick = (e) => { e.stopPropagation(); triggerHaptic(); m.fn(); };
+          box.appendChild(btn);
+        }
+      });
+    }
+
+    if (tg && tg.BackButton) {
+      tg.BackButton.onClick(handleGlobalBack);
+    }
+
+    // ─── প্রোগ্রেসিভ রেফারেল রিওয়ার্ড ক্যালকুলেটর (১ম: ৫০, এরপর প্রতি রেফারে +৫ বেশি) ───
+    function getNextReferReward(currentRefCount = 0) {
+      const count = Math.max(0, Number(currentRefCount) || 0);
+      return 50 + (count * 5);
+    }
+
+    function updateProgressiveReferUI() {
+      const myRefs = Math.max(0, Number(userData.refers) || 0);
+      const nextReward = getNextReferReward(myRefs);
+
+      const nextValEl = document.getElementById('nextReferRewardVal');
+      if (nextValEl) nextValEl.innerText = `+${nextReward} 🪙 কয়েন (${myRefs + 1}ম রেফার)`;
+
+      const shareBtn = document.getElementById('btnShareRefText');
+      if (shareBtn) shareBtn.innerText = `🚀 শেয়ার (+${nextReward}🪙)`;
+
+      const stripEl = document.getElementById('referProgStrip');
+      if (stripEl) {
+        const startTier = Math.max(1, myRefs);
+        let pillsHtml = '';
+        for (let i = startTier; i < startTier + 5; i++) {
+          const tierCoins = 50 + ((i - 1) * 5);
+          let cls = 'refer-prog-pill';
+          if (i <= myRefs) cls += ' done-tier';
+          else if (i === myRefs + 1) cls += ' next-tier';
+          pillsHtml += `<span class="${cls}">${i}ম: +${tierCoins}🪙</span>`;
+        }
+        stripEl.innerHTML = pillsHtml;
+      }
+    }
+
     // ─── স্লাইড-ইন সাইড মেনু ও কুইক থিম টগল ───
     function openSideDrawer() {
       triggerHaptic();
       document.getElementById('drawerBackdrop')?.classList.add('active');
       document.getElementById('sideDrawer')?.classList.add('active');
+      syncTelegramBackButton();
     }
     function closeSideDrawer() {
       document.getElementById('drawerBackdrop')?.classList.remove('active');
       document.getElementById('sideDrawer')?.classList.remove('active');
+      syncTelegramBackButton();
     }
     function toggleQuickLightDark() {
       const nextMode = appSettings.theme === 'light' ? 'dark' : 'light';
@@ -1989,9 +2243,11 @@
     function openSettingsModal() {
       triggerHaptic();
       document.getElementById('settingsModal').classList.add('active');
+      syncTelegramBackButton();
     }
     function closeSettingsModal() {
       document.getElementById('settingsModal').classList.remove('active');
+      syncTelegramBackButton();
     }
 
     function setAppTheme(mode, notifyUser = false) {
@@ -2715,9 +2971,11 @@
     function openPinVaultModal() {
       triggerHaptic();
       document.getElementById('pinVaultModal').classList.add('active');
+      syncTelegramBackButton();
     }
     function closePinVaultModal() {
       document.getElementById('pinVaultModal').classList.remove('active');
+      syncTelegramBackButton();
     }
 
     async function verifySecretVaultPin() {
@@ -2761,13 +3019,14 @@
       }
     }
 
-    function closeEventPopup() { document.getElementById('eventPopupModal').classList.remove('active'); }
-    function closeLevelupModal() { document.getElementById('levelupModal').classList.remove('active'); }
+    function closeEventPopup() { document.getElementById('eventPopupModal').classList.remove('active'); syncTelegramBackButton(); }
+    function closeLevelupModal() { document.getElementById('levelupModal').classList.remove('active'); syncTelegramBackButton(); }
     function showAchievementModal(badgeTitle, rewardMsg) {
       document.getElementById('certUserName').innerText = user.first_name || "VIP Member";
       document.getElementById('certBadgeTitle').innerText = badgeTitle;
       document.getElementById('certRewardText').innerText = rewardMsg;
       document.getElementById('levelupModal').classList.add('active');
+      syncTelegramBackButton();
       playUiSound('win');
       fireConfetti();
     }
@@ -2906,6 +3165,7 @@
         await safeFetch(`${DB_BASE}/users/${realClaimUser.id}/unlocked.json`, { method: 'PUT', body: JSON.stringify(userData.unlocked) });
       }
       document.getElementById('claimSuccessModal').classList.add('active');
+      syncTelegramBackButton();
     }
 
     // ডিজাইন ব্যাটল
@@ -3016,6 +3276,7 @@
       const inp = document.getElementById('customModalInput');
       inp.style.display = 'block'; inp.value = ''; inp.placeholder = 'যেমন: মাহফিল পোস্টার PLP বা নতুন ফন্ট...';
       document.getElementById('customActionModal').classList.add('active');
+      syncTelegramBackButton();
     }
 
     function reportBrokenResource(key, name, ev) {
@@ -3030,6 +3291,7 @@
       const inp = document.getElementById('customModalInput');
       inp.style.display = 'block'; inp.value = ''; inp.placeholder = 'যেমন: ফাইল ওপেন হচ্ছে না...';
       document.getElementById('customActionModal').classList.add('active');
+      syncTelegramBackButton();
     }
 
     function rateResourceItem(key, ev) {
@@ -3046,6 +3308,7 @@
       document.getElementById('customModalInput').style.display = 'none';
       selectStarValue(5);
       document.getElementById('customActionModal').classList.add('active');
+      syncTelegramBackButton();
     }
 
     function selectStarValue(val) {
@@ -3056,7 +3319,10 @@
       });
     }
 
-    function closeCustomActionModal() { document.getElementById('customActionModal').classList.remove('active'); }
+    function closeCustomActionModal() {
+      document.getElementById('customActionModal').classList.remove('active');
+      syncTelegramBackButton();
+    }
 
     async function submitCustomModalAction() {
       triggerHaptic('success');
@@ -3093,8 +3359,15 @@
     }
 
     // ক্রিয়েটর ফাইল সাবমিশন
-    function openCreatorUploadModal() { triggerHaptic(); document.getElementById('creatorUploadModal').classList.add('active'); }
-    function closeCreatorUploadModal() { document.getElementById('creatorUploadModal').classList.remove('active'); }
+    function openCreatorUploadModal() {
+      triggerHaptic();
+      document.getElementById('creatorUploadModal').classList.add('active');
+      syncTelegramBackButton();
+    }
+    function closeCreatorUploadModal() {
+      document.getElementById('creatorUploadModal').classList.remove('active');
+      syncTelegramBackButton();
+    }
     async function submitCreatorResource() {
       triggerHaptic();
       const name = (document.getElementById('crFileName')?.value || '').trim();
@@ -3373,9 +3646,19 @@
       showToast("সফলভাবে আপডেট হয়েছে!", "✅");
     }
 
-    function openGuideModal() { triggerHaptic(); document.getElementById('guideModal').classList.add('active'); }
-    function closeGuideModal() { document.getElementById('guideModal').classList.remove('active'); }
-    function closeClaimModal() { document.getElementById('claimSuccessModal').classList.remove('active'); }
+    function openGuideModal() {
+      triggerHaptic();
+      document.getElementById('guideModal').classList.add('active');
+      syncTelegramBackButton();
+    }
+    function closeGuideModal() {
+      document.getElementById('guideModal').classList.remove('active');
+      syncTelegramBackButton();
+    }
+    function closeClaimModal() {
+      document.getElementById('claimSuccessModal').classList.remove('active');
+      syncTelegramBackButton();
+    }
 
     function fireConfetti() {
       if (appSettings.litePerf) return;
@@ -3515,12 +3798,16 @@
             popImg.src = getCompressedImgUrl(config.popup_img, 420, 68);
             popImg.style.display = 'block';
           }
-          setTimeout(() => { document.getElementById('eventPopupModal').classList.add('active'); }, 1500);
+          setTimeout(() => {
+            document.getElementById('eventPopupModal').classList.add('active');
+            syncTelegramBackButton();
+          }, 1500);
         }
       } catch(e) {}
     }
 
     async function initApp() {
+      injectModalBackButtons();
       applySavedSettingsOnLoad();
       startLiveActivityTicker();
       loadNextQuizQuestion();
@@ -3655,6 +3942,8 @@
       document.getElementById('profTotalAds').innerText = userData.total_ads_watched || 0;
       document.getElementById('referLinkText').innerText = `https://t.me/${BOT_USERNAME}?start=ref_${user.id || ''}`;
       
+      updateProgressiveReferUI();
+
       const bankBadge = document.getElementById('bankBalanceBadge');
       if (bankBadge) bankBadge.innerText = `জমা: ${userData.bank_coins || 0} 🪙`;
 
@@ -4015,6 +4304,8 @@
 
       if (cat === 'battle') loadDesignBattleEntries();
 
+      syncTelegramBackButton();
+
       if (cat === 'tools' || cat === 'bundle' || cat === 'battle') {
         if (resGrid) resGrid.style.display = 'none';
         return;
@@ -4215,6 +4506,7 @@
         img.onerror = function() { if (img.src !== src) img.src = src; };
       }
       modal.classList.add('active');
+      syncTelegramBackButton();
     }
 
     function closeMediaPreview() {
@@ -4226,6 +4518,7 @@
       vid.pause(); vid.src = '';
       ytIframe.src = ''; ytWrapper.style.display = 'none';
       modal.classList.remove('active');
+      syncTelegramBackButton();
     }
 
     async function claimResource(key, cost, name, type) {
@@ -4334,6 +4627,7 @@
         }).catch(() => {});
 
         document.getElementById('claimSuccessModal').classList.add('active');
+        syncTelegramBackButton();
       }
     }
 
@@ -4530,7 +4824,6 @@
         const entries = Object.entries(users).map(([uid, u]) => ({ uid, ...(u || {}) }));
         const allSorted = entries.sort((a, b) => (b.coins || 0) - (a.coins || 0));
 
-        // সবার উপরে নিজের প্রোফাইল ও র‍্যাংক নম্বর
         const myBox = document.getElementById('myCoinRankBox');
         if (myBox) {
           const myIdx = user.id ? allSorted.findIndex(u => String(u.uid) === String(user.id)) : -1;
@@ -4588,7 +4881,6 @@
           .map(([uid, u]) => ({ uid, ...(u || {}) }))
           .sort((a, b) => (b.refers || 0) - (a.refers || 0));
 
-        // সবার উপরে নিজের রেফার প্রোফাইল ও পজিশন নম্বর
         if (myRefBox) {
           const myIdx = user.id ? allSorted.findIndex(u => String(u.uid) === String(user.id)) : -1;
           const myPosText = myIdx >= 0 ? `#${myIdx + 1}` : 'আনর‍্যাংকড';
@@ -4639,14 +4931,22 @@
       }
     }
 
-    function switchNav(pageId, btn) {
+    function switchNav(pageId, btn, recordHistory = true) {
       triggerHaptic();
+      if (recordHistory && currentPageId && currentPageId !== pageId) {
+        navHistoryStack.push(currentPageId);
+        if (navHistoryStack.length > 20) navHistoryStack.shift();
+      }
+      currentPageId = pageId;
+
       document.querySelectorAll('.view-page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.bottom-nav .nav-item').forEach(b => b.classList.remove('active'));
       const targetPage = document.getElementById(pageId);
       if (targetPage) targetPage.classList.add('active');
       if (btn) btn.classList.add('active');
       
+      syncTelegramBackButton();
+
       if (pageId === 'pageAds') drawWheel(currentWheelRotation);
       if (pageId === 'pageLeaderboard') loadLeaderboard();
       if (pageId === 'pageRefer') loadReferLeaderboard();
@@ -4656,7 +4956,8 @@
     function shareReferralLink() {
       triggerHaptic();
       const currentRealUser = getTelegramUser();
-      const url = `https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${BOT_USERNAME}?start=ref_${currentRealUser.id || ''}`)}&text=${encodeURIComponent(`ফ্রি প্রিমিয়াম PLP ও ফন্ট নিন!`)}`;
+      const nextReward = getNextReferReward(userData.refers || 0);
+      const url = `https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${BOT_USERNAME}?start=ref_${currentRealUser.id || ''}`)}&text=${encodeURIComponent(`ফ্রি প্রিমিয়াম PLP, XML ও বাংলা ফন্ট নিন! আর রেফার করে জিতুন +${nextReward} কয়েন থেকে শুরু করে আনলিমিটেড বোনাস!`)}`;
       if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
       else window.open(url, '_blank');
     }
@@ -4671,6 +4972,7 @@
     let tickerFeedList = [
       "🔥 নতুন প্রিমিয়াম PLP ও বাংলা স্টাইলিশ ফন্ট যুক্ত হয়েছে!",
       "💎 DIAMOND VIP মেম্বাররা সব পেইড ফাইলে পাচ্ছেন ২০% ছাড়!",
+      "🤝 প্রতিটি নতুন রেফারে আগের চেয়ে +৫ কয়েন বেশি বোনাস!",
       "🎡 প্রতি ২ ঘণ্টা পর পর ফ্রি লাকি হুইল স্পিন করে কয়েন জিতুন!",
       "🏦 কয়েন ব্যাংকে কয়েন জমা রাখলেই পাচ্ছেন ৩ দিনে +২০% বোনাস!"
     ];
@@ -4713,7 +5015,7 @@
 
     // অ্যাপ ইনিশিয়ালাইজেশন
     initApp();
-    switchNav('pageHome', document.querySelectorAll('.bottom-nav .nav-item')[0]);
+    switchNav('pageHome', document.querySelectorAll('.bottom-nav .nav-item')[0], false);
     startRealtimeDatabaseTicker();
   </script>
 </body>
