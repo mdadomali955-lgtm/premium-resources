@@ -3515,7 +3515,7 @@
       showToast(`💰 ব্যাংক থেকে মোট +${payout} কয়েন ওয়ালেটে যোগ হয়েছে!`, "🎉");
     }
 
-    // মনিট্যাগ অ্যাড ইঞ্জিন
+    // ─── মনিট্যাগ অ্যাড ইঞ্জিন (Rewarded Interstitial + Rewarded Popup + In-App Interstitial) ───
     async function incrementGlobalAndUserAdCount() {
       try {
         const adEl = document.getElementById('statAdsWatched');
@@ -3528,6 +3528,7 @@
       } catch (e) {}
     }
 
+    // ১. Rewarded Interstitial
     function triggerMonetagAd() {
       return new Promise((resolve) => {
         let settled = false;
@@ -3552,14 +3553,20 @@
       });
     }
 
+    // ২. Rewarded Popup (স্পিন, স্ক্র্যাচ, চেক-ইন, লটারি ইত্যাদির জন্য)
     async function maybeShowRandomAd(chance = 0.4) {
       if (isVipPassActive()) return false;
-      if (Math.random() < chance) {
+      if (Math.random() < chance && typeof show_11750504 === 'function') {
         showToast("বোনাস ভেরিফিকেশন বিজ্ঞাপন লোড হচ্ছে...", "🎬");
-        await triggerMonetagAd();
-        userData.total_ads_watched = (userData.total_ads_watched || 0) + 1;
-        if (user.id) safeFetch(`${DB_BASE}/users/${user.id}/total_ads_watched.json`, { method: 'PUT', body: JSON.stringify(userData.total_ads_watched) });
-        return true;
+        try {
+          await show_11750504('pop');
+          incrementGlobalAndUserAdCount();
+          userData.total_ads_watched = (userData.total_ads_watched || 0) + 1;
+          if (user.id) safeFetch(`${DB_BASE}/users/${user.id}/total_ads_watched.json`, { method: 'PUT', body: JSON.stringify(userData.total_ads_watched) });
+          return true;
+        } catch (e) {
+          return false;
+        }
       }
       return false;
     }
@@ -5017,6 +5024,22 @@
     initApp();
     switchNav('pageHome', document.querySelectorAll('.bottom-nav .nav-item')[0], false);
     startRealtimeDatabaseTicker();
+
+    // ৩. In-App Interstitial (Royal VIP না হলে অটোমেটিক চালু হবে)
+    setTimeout(() => {
+      if (typeof show_11750504 === 'function' && !isVipPassActive()) {
+        show_11750504({
+          type: 'inApp',
+          inAppSettings: {
+            frequency: 2,
+            capping: 0.1,
+            interval: 30,
+            timeout: 5,
+            everyPage: false
+          }
+        });
+      }
+    }, 4000);
   </script>
 </body>
 </html>
